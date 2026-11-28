@@ -1125,18 +1125,24 @@ function downloadPDF() {
                 ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
 
                 if (!campos.length) throw new Error('A consulta foi respondida, mas não há características disponíveis para exibir.');
-                for (const [label, value] of campos) {
-                    const card = document.createElement('div');
-                    card.className = 'lookup-result';
-                    const title = document.createElement('span');
-                    title.textContent = label;
-                    const content = document.createElement('input');
-                    content.type = 'text';
-                    content.value = String(value);
-                    content.setAttribute('aria-label', label);
-                    card.append(title, content);
-                    if (results) results.append(card);
-                }
+                const ficha = document.getElementById('ficha-resultados');
+
+if (ficha) {
+    ficha.replaceChildren();
+
+    for (const [label, value] of campos) {
+        const linha = document.createElement('p');
+
+        const titulo = document.createElement('strong');
+        titulo.textContent = label + ': ';
+
+        const conteudo = document.createElement('span');
+        conteudo.textContent = String(value);
+
+        linha.append(titulo, conteudo);
+        ficha.append(linha);
+    }
+}
                 const get = (...keys) => {
                     for (const key of keys) {
                         const value = registro[key];
