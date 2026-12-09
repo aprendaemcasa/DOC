@@ -589,7 +589,10 @@
         function generateRenavam() { setFieldValue('renavam', String(Math.floor(Math.random() * 100000000000)).padStart(11, '0')); }
         function generateNumeroCrv() { setFieldValue('crv', String(Math.floor(Math.random() * 1000000000000)).padStart(12, '0')); }
         function generateSegurancaCla() { setFieldValue('seguranca', String(Math.floor(Math.random() * 100000000000)).padStart(11, '0')); }
-        function toggleSecondVia(show) { /* Implementação simplificada */ }
+        function toggleSecondVia(show) { 
+            const doc = document.getElementById('printable');
+            if(doc) doc.style.opacity = show ? '0.9' : '1';
+        }
 
         function setFieldValue(field, value) {
             const el = document.getElementById(`field-${field}`);
@@ -604,14 +607,22 @@
             if (digits.length === 14) return digits.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
             return val;
         }
-function formatLotacao(val) {
-    const digits = String(val || '').replace(/\D/g, '');
-    return digits ? `${digits.padStart(2, '0')}P` : val;
-}
+        function formatLotacao(val) {
+            const digits = String(val || '').replace(/\D/g, '');
+            return digits ? `${digits.padStart(2, '0')}P` : val;
+        }
         function extractYear(val) { return val ? val.match(/\d{4}/)?.[0] : null; }
         function splitCidadeUf(text) {
             const parts = text.split('/');
             return { local: parts[0]?.trim() || '', estado: parts[1]?.trim() || '' };
+        }
+
+        function getData(data, keys) {
+            for (const key of keys) {
+                const upperKey = key.toUpperCase();
+                if (data[upperKey]) return data[upperKey];
+            }
+            return null;
         }
 
         async function fetchVehicleData(placa) {
@@ -724,24 +735,26 @@ Recall 4: ${data.recall4 || '-'}`;
             const raw = document.getElementById('autofill-text')?.value || '';
             if (!raw) return;
             const data = parseAutoFillText(raw);
-                'renavam': ['RENAVAM', 'RENAVAM:', 'RENAVAM '],
-                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:', 'DOCUMENTO CRV', 'CRLV N°'],
+            const map = {
+                'renavam': ['RENAVAM', 'RENAVAM:', 'CÓDIGO RENAVAM', 'CODIGO RENAVAM'],
+                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:', 'DOCUMENTO CRV', 'CRLV N°', 'NUMERO DO CRV'],
                 'placa': ['PLACA', 'PLACA:'],
-                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FAB/MOD:', 'ANO FABRICACAO:'],
-                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO FAB/MOD:', 'ANO MODELO:'],
-                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:', 'VEICULO', 'MARCA / MODELO'],
-                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:', 'TIPO VEICULO', 'TIPO VEICULO:'],
+                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FABRICACAO:'],
+                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO MODELO:'],
+                'marca': ['MODELO', 'MARCA', 'MARCA / MODELO', 'MARCA/MODELO'],
+                'especie': ['TIPO', 'ESPECIE', 'TIPO VEICULO', 'ESPECIE/TIPO'],
                 'chassi': ['CHASSI', 'CHASSI:'],
                 'cor': ['COR', 'COR:'],
                 'combustivel': ['COMBUSTIVEL', 'COMBUSTIVEL:'],
                 'categoria': ['CATEGORIA', 'CATEGORIA:'],
-                'potencia': ['POTÊNCIA', 'POTENCIA', 'POT', 'POTÊNCIA:'],
-                'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO', 'LOTAÇÃO:'],
-                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR', 'NÚMERO DO MOTOR:', 'MOTOR:'],
+                'potencia': ['POTÊNCIA', 'POTENCIA', 'POT', 'CILINDRADAS'],
+                'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO'],
+                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR'],
                 'carroceria': ['CARROCERIA', 'CARROCERIA:'],
-                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:', 'NOME DO PROPRIETARIO', 'PROPRIETÁRIO NOME'],
-                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:', 'CPF/CNPJ', 'PROPRIETÁRIO DOCUMENTO'],
-                'situacao': ['SITUAÇÃO', 'SITUACAO', 'SITUAÇÃO:']
+                'nome': ['NOME', 'PROPRIETARIO', 'NOME DO PROPRIETARIO', 'PROPRIETÁRIO NOME'],
+                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'PROPRIETÁRIO DOCUMENTO', 'DOCUMENTO PROPRIETARIO'],
+                'situacao': ['SITUAÇÃO', 'SITUACAO']
+            };
 
             for (const [field, keys] of Object.entries(map)) {
                 const value = getData(data, keys);
@@ -753,51 +766,42 @@ Recall 4: ${data.recall4 || '-'}`;
                 }
             }
 
-                const exRaw = getData(data, ['ANO LICENCIAMENTO', 'DATA EMISSAO CRV', 'ANO LICENCIAMENTO:']);
-                if (exRaw && exRaw !== '-') {
-                    const year = extractYear(exRaw) || exRaw;
-                    setFieldValue('exercicio', year);
-                    syncToQuick('exercicio', year);
-                }
-
-                const crvNum = getData(data, ['CRLV Nº', 'NUMERO CRLV', 'CRLV N°']);
-                if (crvNum && crvNum !== '-') setFieldValue('crv', crvNum);
-
-                const dataEmissao = getData(data, ['DATA EMISSAO CRV', 'DATA EMISSÃO CRV']);
-                if (dataEmissao && dataEmissao !== '-') setFieldValue('data', dataEmissao);
-
-                const cityUf = getData(data, ['EMPLACAMENTO', 'ENDERECO', 'MUNICIPIO']);
-                if (cityUf && cityUf !== '-') {
-                    const split = splitCidadeUf(cityUf);
-                    const localEl = document.getElementById('field-local');
-                    const estadoEl = document.getElementById('field-estado');
-                    if(localEl) localEl.value = split.local;
-                    if(estadoEl) estadoEl.value = split.estado;
-                    updatePreview('local', `${split.local} ${split.estado}`.trim());
-                }
-
-function parseAutoFillText(text) {
-    const lines = text.split('\n');
-    const data = {};
-    lines.forEach(line => {
-        const separatorIndex = line.indexOf(':');
-        if (separatorIndex !== -1) {
-            const key = line.substring(0, separatorIndex).trim().toUpperCase();
-            const value = line.substring(separatorIndex + 1).trim();
-            data[key] = value;
-        }
-    });
-    return data;
-}
-
-        function getData(data, keys) {
-            for (const key of keys) {
-                const upperKey = key.toUpperCase().trim();
-                if (data[upperKey]) return data[upperKey];
-                const found = Object.keys(data).find(k => k.toUpperCase().includes(upperKey));
-                if (found) return data[found];
+            const exRaw = getData(data, ['ANO LICENCIAMENTO', 'DATA EMISSAO CRV']);
+            if (exRaw && exRaw !== '-') {
+                const year = extractYear(exRaw) || exRaw;
+                setFieldValue('exercicio', year);
+                syncToQuick('exercicio', year);
             }
-            return null;
+
+            const crvNum = getData(data, ['CRLV Nº', 'NUMERO CRLV', 'CRLV N°']);
+            if (crvNum && crvNum !== '-') setFieldValue('crv', crvNum);
+
+            const dataEmissao = getData(data, ['DATA EMISSAO CRV', 'DATA EMISSÃO CRV']);
+            if (dataEmissao && dataEmissao !== '-') setFieldValue('data', dataEmissao);
+
+            const cityUf = getData(data, ['EMPLACAMENTO', 'ENDERECO', 'MUNICIPIO']);
+            if (cityUf && cityUf !== '-') {
+                const split = splitCidadeUf(cityUf);
+                const localEl = document.getElementById('field-local');
+                const estadoEl = document.getElementById('field-estado');
+                if(localEl) localEl.value = split.local;
+                if(estadoEl) estadoEl.value = split.estado;
+                updatePreview('local', `${split.local} ${split.estado}`.trim());
+            }
+        }
+
+        function parseAutoFillText(text) {
+            const lines = text.split('\n');
+            const data = {};
+            lines.forEach(line => {
+                const separatorIndex = line.indexOf(':');
+                if (separatorIndex !== -1) {
+                    const key = line.substring(0, separatorIndex).trim().toUpperCase();
+                    const value = line.substring(separatorIndex + 1).trim();
+                    data[key] = value;
+                }
+            });
+            return data;
         }
     </script>
 </body>
