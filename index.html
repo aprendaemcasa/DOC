@@ -301,10 +301,17 @@
                 <h3>Preenchimento automático</h3>
                 <div id="autofill-toast">✅ Campos preenchidos com sucesso!</div>
                 <div class="field-grid">
-                    <div class="form-group full">
-                        <label>Cole os dados do veículo e proprietário</label>
-                        <textarea id="autofill-text" rows="14" placeholder="🚗 DADOS DO VEÍCULO..."></textarea>
-                    </div>
+<div class="form-group">
+    <label>Consultar Placa via API</label>
+    <div style="display:flex; gap:8px;">
+        <input type="text" id="autofill-placa" placeholder="ABC1234" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:4px; font-weight:bold;">
+        <button type="button" class="btn-small" style="width:auto; margin:0; white-space:nowrap;" onclick="fetchVehicleData(document.getElementById('autofill-placa').value)">CONSULTAR</button>
+    </div>
+</div>
+<div class="form-group full">
+    <label>Cole os dados do veículo e proprietário</label>
+    <textarea id="autofill-text" rows="10" placeholder="🚗 DADOS DO VEÍCULO..."></textarea>
+</div>
                     <div class="form-group full">
                         <button type="button" class="btn-save" onclick="applyAutoFill()">PREENCHER AUTOMÁTICO</button>
                     </div>
@@ -715,6 +722,7 @@ Recall 4: ${data.recall4 || '-'}`;
 
         function applyAutoFill() {
             const raw = document.getElementById('autofill-text')?.value || '';
+            if (!raw) return;
             const data = parseAutoFillText(raw);
 
             const map = {
@@ -749,7 +757,11 @@ Recall 4: ${data.recall4 || '-'}`;
             }
 
             const exRaw = getData(data, ['ANO LICENCIAMENTO', 'DATA EMISSAO CRV']);
-            if (exRaw) setFieldValue('exercicio', extractYear(exRaw) || exRaw);
+            if (exRaw) {
+                const year = extractYear(exRaw) || exRaw;
+                setFieldValue('exercicio', year);
+                syncToQuick('exercicio', year);
+            }
 
             const cityUf = getData(data, ['EMPLACAMENTO', 'ENDERECO']);
             if (cityUf && cityUf !== '-') {
