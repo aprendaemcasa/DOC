@@ -724,14 +724,14 @@ Recall 4: ${data.recall4 || '-'}`;
             const raw = document.getElementById('autofill-text')?.value || '';
             if (!raw) return;
             const data = parseAutoFillText(raw);
-
-                'renavam': ['RENAVAM', 'RENAVAM:'],
-                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:'],
+            const map = {
+                'renavam': ['RENAVAM', 'RENAVAM:', 'RENAVAM '],
+                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:', 'DOCUMENTO CRV'],
                 'placa': ['PLACA', 'PLACA:'],
-                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FAB/MOD:'],
-                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO FAB/MOD:'],
-                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:'],
-                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:'],
+                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FAB/MOD:', 'ANO FABRICACAO:'],
+                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO FAB/MOD:', 'ANO MODELO:'],
+                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:', 'VEICULO'],
+                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:', 'TIPO VEICULO'],
                 'chassi': ['CHASSI', 'CHASSI:'],
                 'cor': ['COR', 'COR:'],
                 'combustivel': ['COMBUSTIVEL', 'COMBUSTIVEL:'],
@@ -740,8 +740,8 @@ Recall 4: ${data.recall4 || '-'}`;
                 'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO', 'LOTAÇÃO:'],
                 'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR', 'NÚMERO DO MOTOR:'],
                 'carroceria': ['CARROCERIA', 'CARROCERIA:'],
-                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:'],
-                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:'],
+                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:', 'NOME DO PROPRIETARIO'],
+                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:', 'CPF/CNPJ'],
                 'situacao': ['SITUAÇÃO', 'SITUACAO', 'SITUAÇÃO:']
             };
 
@@ -789,14 +789,12 @@ function parseAutoFillText(text) {
 
         function getData(data, keys) {
             for (const key of keys) {
-                const upperKey = key.toUpperCase();
+                const upperKey = key.toUpperCase().trim();
                 if (data[upperKey]) return data[upperKey];
-                // Tenta encontrar chaves que contenham a string de busca
-                const found = Object.keys(data).find(k => k.includes(upperKey));
+                const found = Object.keys(data).find(k => k.toUpperCase().includes(upperKey));
                 if (found) return data[found];
             }
             return null;
-        }
         }
     </script>
 </body>
