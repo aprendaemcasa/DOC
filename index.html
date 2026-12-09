@@ -725,25 +725,24 @@ Recall 4: ${data.recall4 || '-'}`;
             if (!raw) return;
             const data = parseAutoFillText(raw);
 
-            const map = {
-                'renavam': ['RENAVAM'],
-                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV'],
-                'placa': ['PLACA'],
-                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO'],
-                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO'],
-                'marca': ['MODELO', 'MARCA'],
-                'especie': ['TIPO', 'ESPECIE'],
-                'chassi': ['CHASSI'],
-                'cor': ['COR'],
-                'combustivel': ['COMBUSTIVEL'],
-                'categoria': ['CATEGORIA'],
-                'potencia': ['POTÊNCIA', 'POTENCIA', 'POT'],
-                'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO'],
-                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR'],
-                'carroceria': ['CARROCERIA'],
-                'nome': ['NOME', 'PROPRIETARIO'],
-                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ'],
-                'situacao': ['SITUAÇÃO', 'SITUACAO']
+                'renavam': ['RENAVAM', 'RENAVAM:'],
+                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:'],
+                'placa': ['PLACA', 'PLACA:'],
+                'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FAB/MOD:'],
+                'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO FAB/MOD:'],
+                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:'],
+                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:'],
+                'chassi': ['CHASSI', 'CHASSI:'],
+                'cor': ['COR', 'COR:'],
+                'combustivel': ['COMBUSTIVEL', 'COMBUSTIVEL:'],
+                'categoria': ['CATEGORIA', 'CATEGORIA:'],
+                'potencia': ['POTÊNCIA', 'POTENCIA', 'POT', 'POTÊNCIA:'],
+                'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO', 'LOTAÇÃO:'],
+                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR', 'NÚMERO DO MOTOR:'],
+                'carroceria': ['CARROCERIA', 'CARROCERIA:'],
+                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:'],
+                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:'],
+                'situacao': ['SITUAÇÃO', 'SITUACAO', 'SITUAÇÃO:']
             };
 
             for (const [field, keys] of Object.entries(map)) {
@@ -790,9 +789,14 @@ function parseAutoFillText(text) {
 
         function getData(data, keys) {
             for (const key of keys) {
-                if (data[key.toUpperCase()]) return data[key.toUpperCase()];
+                const upperKey = key.toUpperCase();
+                if (data[upperKey]) return data[upperKey];
+                // Tenta encontrar chaves que contenham a string de busca
+                const found = Object.keys(data).find(k => k.includes(upperKey));
+                if (found) return data[found];
             }
             return null;
+        }
         }
     </script>
 </body>
