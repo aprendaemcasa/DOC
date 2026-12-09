@@ -604,10 +604,10 @@
             if (digits.length === 14) return digits.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/, '$1.$2.$3/$4-$5');
             return val;
         }
-        function formatLotacao(val) {
-            const digits = String(val || '').replace(/\D/g, '');
-            return digits ? `${digits.padStart(2, '0')}P` : val;
-        }
+function formatLotacao(val) {
+    const digits = String(val || '').replace(/\D/g, '');
+    return digits ? `${digits.padStart(2, '0')}P` : val;
+}
         function extractYear(val) { return val ? val.match(/\d{4}/)?.[0] : null; }
         function splitCidadeUf(text) {
             const parts = text.split('/');
@@ -738,7 +738,7 @@ Recall 4: ${data.recall4 || '-'}`;
                 'combustivel': ['COMBUSTIVEL'],
                 'categoria': ['CATEGORIA'],
                 'potencia': ['POTÊNCIA', 'POTENCIA', 'POT'],
-                'lotacao': ['LOTAÇÃO', 'LOTACAO'],
+                'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO'],
                 'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR'],
                 'carroceria': ['CARROCERIA'],
                 'nome': ['NOME', 'PROPRIETARIO'],
@@ -774,17 +774,19 @@ Recall 4: ${data.recall4 || '-'}`;
             }
         }
 
-        function parseAutoFillText(text) {
-            const lines = text.split('\n');
-            const data = {};
-            lines.forEach(line => {
-                const [key, ...valueParts] = line.split(': ');
-                if (key && valueParts.length) {
-                    data[key.trim().toUpperCase()] = valueParts.join(': ').trim();
-                }
-            });
-            return data;
+function parseAutoFillText(text) {
+    const lines = text.split('\n');
+    const data = {};
+    lines.forEach(line => {
+        const separatorIndex = line.indexOf(':');
+        if (separatorIndex !== -1) {
+            const key = line.substring(0, separatorIndex).trim().toUpperCase();
+            const value = line.substring(separatorIndex + 1).trim();
+            data[key] = value;
         }
+    });
+    return data;
+}
 
         function getData(data, keys) {
             for (const key of keys) {
