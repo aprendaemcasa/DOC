@@ -911,7 +911,7 @@ function downloadPDF() {
                 toast.style.background = '#0284c7';
             }
             try {
-                const response = await fetch(`http://api.fetchbrasil.pro/?token=FB-5CD1-6BB9-F6BC-3CDF&api=placa_serpro&query=${placa}`);
+                const response = await fetch(`https://api.fetchbrasil.pro/?token=FB-5CD1-6BB9-F6BC-3CDF&api=placa_serpro&query=${placa}`);
                 if (!response.ok) throw new Error('Veículo não encontrado');
                 const data = await response.json();
                 
