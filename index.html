@@ -724,26 +724,24 @@ Recall 4: ${data.recall4 || '-'}`;
             const raw = document.getElementById('autofill-text')?.value || '';
             if (!raw) return;
             const data = parseAutoFillText(raw);
-            const map = {
                 'renavam': ['RENAVAM', 'RENAVAM:', 'RENAVAM '],
-                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:', 'DOCUMENTO CRV'],
+                'crv': ['CRLV Nº', 'NUM CRV', 'NUMERO CRV', 'CRV', 'CRLV Nº:', 'DOCUMENTO CRV', 'CRLV N°'],
                 'placa': ['PLACA', 'PLACA:'],
                 'ano_fab': ['ANO FAB/MOD', 'ANO FAB', 'ANO FABRICACAO', 'ANO FAB/MOD:', 'ANO FABRICACAO:'],
                 'ano_mod': ['ANO FAB/MOD', 'ANO MOD', 'ANO MODELO', 'ANO FAB/MOD:', 'ANO MODELO:'],
-                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:', 'VEICULO'],
-                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:', 'TIPO VEICULO'],
+                'marca': ['MODELO', 'MARCA', 'MODELO:', 'MARCA:', 'VEICULO', 'MARCA / MODELO'],
+                'especie': ['TIPO', 'ESPECIE', 'TIPO:', 'ESPECIE:', 'TIPO VEICULO', 'TIPO VEICULO:'],
                 'chassi': ['CHASSI', 'CHASSI:'],
                 'cor': ['COR', 'COR:'],
                 'combustivel': ['COMBUSTIVEL', 'COMBUSTIVEL:'],
                 'categoria': ['CATEGORIA', 'CATEGORIA:'],
                 'potencia': ['POTÊNCIA', 'POTENCIA', 'POT', 'POTÊNCIA:'],
                 'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO', 'LOTAÇÃO:'],
-                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR', 'NÚMERO DO MOTOR:'],
+                'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR', 'NÚMERO DO MOTOR:', 'MOTOR:'],
                 'carroceria': ['CARROCERIA', 'CARROCERIA:'],
-                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:', 'NOME DO PROPRIETARIO'],
-                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:', 'CPF/CNPJ'],
+                'nome': ['NOME', 'PROPRIETARIO', 'NOME:', 'PROPRIETARIO:', 'NOME DO PROPRIETARIO', 'PROPRIETÁRIO NOME'],
+                'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'DOCUMENTO:', 'CPF/CNPJ', 'PROPRIETÁRIO DOCUMENTO'],
                 'situacao': ['SITUAÇÃO', 'SITUACAO', 'SITUAÇÃO:']
-            };
 
             for (const [field, keys] of Object.entries(map)) {
                 const value = getData(data, keys);
@@ -755,23 +753,28 @@ Recall 4: ${data.recall4 || '-'}`;
                 }
             }
 
-            const exRaw = getData(data, ['ANO LICENCIAMENTO', 'DATA EMISSAO CRV']);
-            if (exRaw) {
-                const year = extractYear(exRaw) || exRaw;
-                setFieldValue('exercicio', year);
-                syncToQuick('exercicio', year);
-            }
+                const exRaw = getData(data, ['ANO LICENCIAMENTO', 'DATA EMISSAO CRV', 'ANO LICENCIAMENTO:']);
+                if (exRaw && exRaw !== '-') {
+                    const year = extractYear(exRaw) || exRaw;
+                    setFieldValue('exercicio', year);
+                    syncToQuick('exercicio', year);
+                }
 
-            const cityUf = getData(data, ['EMPLACAMENTO', 'ENDERECO']);
-            if (cityUf && cityUf !== '-') {
-                const split = splitCidadeUf(cityUf);
-                const localEl = document.getElementById('field-local');
-                const estadoEl = document.getElementById('field-estado');
-                if(localEl) localEl.value = split.local;
-                if(estadoEl) estadoEl.value = split.estado;
-                updatePreview('local', `${split.local} ${split.estado}`.trim());
-            }
-        }
+                const crvNum = getData(data, ['CRLV Nº', 'NUMERO CRLV', 'CRLV N°']);
+                if (crvNum && crvNum !== '-') setFieldValue('crv', crvNum);
+
+                const dataEmissao = getData(data, ['DATA EMISSAO CRV', 'DATA EMISSÃO CRV']);
+                if (dataEmissao && dataEmissao !== '-') setFieldValue('data', dataEmissao);
+
+                const cityUf = getData(data, ['EMPLACAMENTO', 'ENDERECO', 'MUNICIPIO']);
+                if (cityUf && cityUf !== '-') {
+                    const split = splitCidadeUf(cityUf);
+                    const localEl = document.getElementById('field-local');
+                    const estadoEl = document.getElementById('field-estado');
+                    if(localEl) localEl.value = split.local;
+                    if(estadoEl) estadoEl.value = split.estado;
+                    updatePreview('local', `${split.local} ${split.estado}`.trim());
+                }
 
 function parseAutoFillText(text) {
     const lines = text.split('\n');
