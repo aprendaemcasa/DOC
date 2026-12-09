@@ -188,85 +188,6 @@
             box-sizing: border-box;
             padding-bottom: 80px;
         }
-        .technical-card {
-            width: min(794px, 100%);
-            min-height: 1123px;
-            box-sizing: border-box;
-            padding: 40px;
-            border-radius: 4px;
-            background: #fff;
-            color: #172033;
-            box-shadow: 0 12px 36px rgba(0,0,0,.18);
-            font-family: Arial, Helvetica, sans-serif;
-        }
-        .technical-card-header {
-            padding-bottom: 22px;
-            border-bottom: 1px solid #e5eaf1;
-            margin-bottom: 22px;
-        }
-        .technical-eyebrow {
-            color: #64748b;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-        }
-        .technical-card h1 {
-            margin: 8px 0;
-            font-size: 28px;
-            color: #172033;
-        }
-        .technical-card-header p {
-            margin: 0;
-            color: #64748b;
-            font-size: 14px;
-        }
-        .technical-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-        .technical-grid p {
-            margin: 0;
-            padding: 14px;
-            border: 1px solid #e5eaf1;
-            border-radius: 10px;
-            background: #f8fafc;
-            overflow-wrap: anywhere;
-        }
-        .technical-grid strong {
-            display: block;
-            margin-bottom: 6px;
-            color: #64748b;
-            font-size: 11px;
-            text-transform: uppercase;
-        }
-        .technical-grid span {
-            color: #172033;
-            font-size: 15px;
-            font-weight: 600;
-        }
-        .technical-empty {
-            grid-column: 1 / -1;
-            color: #64748b;
-            text-align: center;
-            padding: 40px 12px !important;
-        }
-        .technical-card footer {
-            margin-top: 28px;
-            padding-top: 14px;
-            border-top: 1px solid #e5eaf1;
-            color: #94a3b8;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .8px;
-            text-align: center;
-        }
-        @media (max-width: 700px) {
-            .preview-area { padding: 18px; }
-            .technical-card { padding: 22px; }
-            .technical-grid { grid-template-columns: 1fr; }
-        }
-
         .document-container {
             position: relative;
             width: 794px;
@@ -276,15 +197,8 @@
         }
         .pdf-bg {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
             display: block;
-            position: absolute;
-            inset: 0;
-            z-index: 0;
             user-select: none;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
         }
 
         .overlay-text {
@@ -369,459 +283,7 @@
         @media (max-width: 560px) {
             .dashboard-summary, .section-tabs, .field-grid { grid-template-columns: 1fr; }
         }
-    
-        /* ===== REDESIGN PROFISSIONAL ===== */
-        :root {
-            color-scheme: light;
-            --brand: #123b67;
-            --brand-dark: #0b2746;
-            --accent: #2563eb;
-            --surface: #ffffff;
-            --page: #eef2f7;
-            --border: #dce4ee;
-            --muted: #64748b;
-            --text: #172338;
-            --radius: 12px;
-        }
-        * { box-sizing: border-box; }
-        body {
-            background: var(--page);
-            color: var(--text);
-            font-family: Inter, "Segoe UI", Arial, sans-serif;
-            gap: 0;
-        }
-        .sidebar {
-            width: 420px;
-            min-width: 360px;
-            padding: 22px;
-            background: #f8fafc;
-            border-right: 1px solid var(--border);
-            box-shadow: 8px 0 28px rgba(15, 35, 60, .06);
-        }
-        .sidebar-header {
-            background: linear-gradient(135deg, var(--brand-dark), #1e568d);
-            border-radius: 14px;
-            padding: 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 20px rgba(11,39,70,.18);
-        }
-        .sidebar-header h2 { font-size: 20px; letter-spacing: -.35px; }
-        .sidebar-header p { font-size: 13px; line-height: 1.55; color: #dbeafe; }
-        .dashboard-summary { gap: 9px; margin-bottom: 18px; }
-        .summary-card {
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 12px;
-            box-shadow: 0 2px 6px rgba(15,23,42,.025);
-        }
-        .summary-card span { font-size: 10px; letter-spacing: .45px; }
-        .summary-card strong { font-size: 13px; color: var(--brand-dark); }
-        .section-tabs { gap: 8px; margin-bottom: 16px; }
-        .section-tab {
-            border: 1px solid var(--border);
-            border-radius: 9px;
-            padding: 12px 10px;
-            font-size: 12px;
-            transition: background .18s ease, border-color .18s ease, transform .18s ease;
-        }
-        .section-tab:hover { border-color: #93b4d8; transform: translateY(-1px); }
-        .section-tab.active {
-            background: var(--brand);
-            border-color: var(--brand);
-            box-shadow: 0 4px 10px rgba(18,59,103,.16);
-        }
-        .field-panel {
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 17px;
-            box-shadow: 0 3px 10px rgba(15,23,42,.025);
-        }
-        .field-panel h3 { font-size: 15px; margin-bottom: 16px; }
-        .field-subtitle {
-            color: var(--brand);
-            font-size: 10px;
-            letter-spacing: .65px;
-            padding-top: 12px;
-            margin-top: 4px;
-        }
-        .form-group label {
-            color: #526176;
-            font-size: 10px;
-            letter-spacing: .35px;
-        }
-        .form-group input, .form-group textarea {
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 10px;
-            min-height: 39px;
-            background: #fff;
-            color: #172338;
-            font-weight: 600;
-            transition: border-color .15s, box-shadow .15s;
-        }
-        .form-group input:focus, .form-group textarea:focus,
-        #quick-exercicio:focus, #quick-data:focus {
-            outline: none;
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59,130,246,.13);
-        }
-        .btn-save {
-            border-radius: 9px;
-            background: var(--brand);
-            padding: 14px;
-            font-size: 14px;
-            letter-spacing: .35px;
-            box-shadow: 0 4px 10px rgba(18,59,103,.15);
-            transition: background .18s, transform .18s;
-        }
-        .btn-save:hover { background: #174f86; transform: translateY(-1px); }
-        .btn-small {
-            border-radius: 7px;
-            background: #e8f0fa;
-            color: var(--brand);
-            border: 1px solid #c8d9ed;
-            padding: 9px;
-        }
-        .btn-small:hover { background: #d9e8f8; color: var(--brand-dark); }
-        .preview-area {
-            min-width: 0;
-            padding: 34px;
-            background: #444;
-            align-items: flex-start;
-        }
-        .document-container {
-            flex: 0 0 794px;
-            border-radius: 2px;
-            box-shadow: 0 18px 55px rgba(0,0,0,.35);
-        }
-        #autofill-toast { border-radius: 9px; padding: 12px; }
-        input, textarea, button { font: inherit; }
-        button { -webkit-tap-highlight-color: transparent; }
-        @media (max-width: 1100px) {
-            body { height: auto; min-height: 100vh; overflow: auto; }
-            .sidebar {
-                width: 100%;
-                min-width: 0;
-                max-height: none;
-                overflow: visible;
-                padding: 18px;
-                border-right: 0;
-                border-bottom: 1px solid var(--border);
-            }
-            .preview-area {
-                min-height: 760px;
-                padding: 24px 16px 40px;
-                overflow-x: auto;
-                overflow-y: visible;
-                justify-content: flex-start;
-            }
-            .document-container { flex: 0 0 794px; }
-        }
-        @media (max-width: 560px) {
-            .sidebar { padding: 14px; }
-            .sidebar-header { padding: 18px; }
-            .dashboard-summary { grid-template-columns: repeat(3, minmax(0,1fr)); }
-            .section-tabs { grid-template-columns: repeat(2, minmax(0,1fr)); }
-            .field-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-            .field-panel { padding: 14px; }
-            .preview-area { min-height: 620px; padding: 18px 10px 30px; }
-        }
-
-    
-
-        /* PREVIEW ORIGINAL PRESERVADO: não alterar escala, proporção ou tipografia do documento */
-        .preview-area {
-            flex: 1 1 auto;
-            min-width: 0;
-            padding: 40px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            overflow: auto;
-            background: #444;
-            box-sizing: border-box;
-            padding-bottom: 80px;
-        }
-        .document-container {
-            position: relative;
-            flex: 0 0 794px;
-            width: 794px;
-            min-width: 794px;
-            max-width: 794px;
-            height: 1123px;
-            min-height: 1123px;
-            max-height: 1123px;
-            background: #fff;
-            border-radius: 0;
-            box-shadow: 0 0 50px rgba(0,0,0,0.5);
-            transform: none;
-            zoom: 1;
-        }
-        .pdf-bg { width: 100%; height: 100%; object-fit: fill; display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; user-select: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        .overlay-text {
-            font-family: 'FreeMonoCRLV', 'FreeMono', 'Liberation Mono', 'Courier New', monospace;
-            font-size: 13.333px;
-            line-height: 1;
-            font-weight: 700;
-            letter-spacing: 0;
-            transform: translateY(-2px);
-        }
-        .static-pdf-label {
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 9.1px;
-            line-height: 1;
-            letter-spacing: 0;
-        }
-        @media (max-width: 1100px) {
-            .preview-area {
-                width: 100%;
-                min-height: 0;
-                padding: 24px 16px 40px;
-                justify-content: flex-start;
-                align-items: flex-start;
-                overflow-x: auto;
-                overflow-y: auto;
-                background: #444;
-            }
-            .document-container {
-                flex: 0 0 794px;
-                width: 794px;
-                min-width: 794px;
-                max-width: 794px;
-                height: 1123px;
-            }
-        }
-        @media (max-width: 560px) {
-            .preview-area { min-height: 0; padding: 18px 10px 30px; }
-            .document-container { flex: 0 0 794px; width: 794px; min-width: 794px; }
-        }
-
-
-        .info-sheet-preview {
-            position:relative; isolation:isolate; min-height:540px; margin-top:10px; padding:22px;
-            overflow:hidden; border:0; border-radius:16px;
-            background-color:#12345a !important;
-            background-image:
-                radial-gradient( circle at 88% 12%, rgba(56,189,248,.95) 0, rgba(56,189,248,.12) 25%, transparent 38%),
-                radial-gradient( circle at 12% 88%, rgba(45,212,191,.75) 0, rgba(45,212,191,.10) 28%, transparent 42%),
-                linear-gradient(135deg, #102a43 0%, #174b72 52%, #0f766e 100%) !important;
-            background-position:center !important; background-size:cover !important; background-repeat:no-repeat !important;
-            box-shadow:0 16px 36px rgba(15,35,60,.20);
-        }
-        .info-sheet-preview::before {
-            content:""; position:absolute; z-index:-1; inset:0; opacity:.32; pointer-events:none;
-            background-image:repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,255,255,.16) 23px 24px, transparent 25px 48px);
-        }
-        .info-sheet-content {
-            position:relative; z-index:1; padding:18px; border:1px solid rgba(255,255,255,.38);
-            border-radius:12px; background:rgba(255,255,255,.16); backdrop-filter:blur(3px);
-        }
-        .info-sheet-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:2px solid #173e67; }
-        .info-sheet-header h3 { margin:8px 0 3px; color:#173e67; font-size:17px; letter-spacing:.04em; }
-        .info-sheet-header p { margin:0; color:#64748b; font-size:11px; }
-        .info-sheet-stamp { display:inline-block; padding:5px 8px; border:1px solid #b45309; border-radius:4px; color:#92400e; background:#fff7ed; font-size:10px; font-weight:900; letter-spacing:.05em; }
-        .info-sheet-mark { padding:6px 9px; border-radius:5px; color:#fff; background:#173e67; font-size:10px; font-weight:800; }
-        .info-sheet-preview textarea { display:block; width:100%; min-height:390px; margin-top:14px; padding:14px; resize:vertical; border:1px solid #d4dce7; border-radius:7px; background:rgba(255,255,255,.88); color:#172338; font:12px/1.6 ui-monospace,Consolas,monospace; white-space:pre-wrap; }
-        .info-sheet-footer { margin-top:10px; padding-top:8px; border-top:1px solid #cbd5e1; color:#64748b; font-size:9px; font-weight:800; letter-spacing:.04em; text-align:center; }
-        /* Consulta veicular independente — não altera a prévia do documento */
-        .lookup-panel { display:none; background:#fff; border:1px solid var(--border); border-radius:12px; padding:17px; margin-bottom:14px; }
-        .lookup-panel.active { display:block; }
-        .lookup-panel h3 { margin:0 0 8px; color:var(--text); font-size:15px; }
-        .lookup-help { color:var(--muted); font-size:12px; line-height:1.5; margin:0 0 14px; }
-        .lookup-panel input { width:100%; min-height:40px; border:1px solid #cbd5e1; border-radius:8px; padding:10px; margin:5px 0 10px; }
-        .lookup-panel button { width:100%; border:0; border-radius:8px; background:var(--brand); color:white; font-weight:800; padding:12px; cursor:pointer; }
-        .lookup-panel button:disabled { opacity:.6; cursor:wait; }
-        .lookup-status { margin-top:10px; font-size:12px; color:#475569; line-height:1.5; }
-        .lookup-results { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
-        .lookup-result { min-width:0; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; }
-        .lookup-result span { display:block; color:#64748b; font-size:10px; font-weight:800; text-transform:uppercase; margin-bottom:4px; }
-        .lookup-result input { display:block; width:100%; min-width:0; min-height:34px; margin:0; padding:7px; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#172338; font-size:13px; font-weight:700; box-sizing:border-box; }
-        .lookup-result input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 2px rgba(59,130,246,.12); }
-        .lookup-warning { margin-top:12px; padding:10px; border-radius:8px; background:#fff7ed; color:#9a3412; font-size:11px; line-height:1.5; }
-        @media (max-width:560px) { .lookup-results { grid-template-columns:1fr 1fr; } }
-
-    
-        /* Marca profissional da prévia — aparece somente na tela */
-        .document-container::before {
-            content: "DESPACHANTE LUIZ";
-            position: absolute;
-            z-index: 29;
-            left: 50%;
-            top: 50%;
-            display: block;
-            width: max-content;
-            max-width: 88%;
-            box-sizing: border-box;
-            padding: 13px 24px;
-            border: 3px solid rgba(185, 28, 28, .48);
-            border-radius: 5px;
-            color: rgba(185, 28, 28, .42);
-            background: rgba(255, 255, 255, .10);
-            font: 900 28px/1.15 Arial, Helvetica, sans-serif;
-            letter-spacing: 3px;
-            text-align: center;
-            white-space: nowrap;
-            text-shadow: 0 1px 0 rgba(255,255,255,.22);
-            transform: translate(-50%, -50%) rotate(-24deg);
-            pointer-events: none;
-            user-select: none;
-        }
-        /* Aviso de simulação permanece também no arquivo impresso */
-        .document-container::after {
-            position: absolute;
-            inset: 0;
-            z-index: 30;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            color: rgba(170, 0, 0, .30);
-            font: 900 34px/1.2 Arial, sans-serif;
-            letter-spacing: 2px;
-            text-align: center;
-            transform: rotate(-32deg);
-            pointer-events: none;
-            user-select: none;
-        }
-        @page {
-            size: A4 portrait;
-            margin: 0;
-        }
-        @media print {
-            .document-container::before { display: none !important; }
-            html, body {
-                width: 210mm !important;
-                height: 297mm !important;
-                min-width: 210mm !important;
-                min-height: 297mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                overflow: hidden !important;
-                background: #fff !important;
-            }
-            body { display: block !important; }
-            .sidebar { display: none !important; }
-            .preview-area {
-                display: block !important;
-                width: 210mm !important;
-                height: 297mm !important;
-                min-height: 0 !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                overflow: hidden !important;
-                background: #fff !important;
-            }
-            .document-container {
-                position: relative !important;
-                display: block !important;
-                width: 210mm !important;
-                min-width: 210mm !important;
-                max-width: 210mm !important;
-                height: 297mm !important;
-                min-height: 297mm !important;
-                max-height: 297mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                overflow: hidden !important;
-                box-shadow: none !important;
-                transform: none !important;
-                zoom: 1 !important;
-                break-after: avoid !important;
-                page-break-after: avoid !important;
-            }
-            .pdf-bg {
-                width: 100% !important;
-                height: 100% !important;
-                object-fit: fill !important;
-            }
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-        }
-
-        /* ABA AUTO: espaço adequado em telas grandes e leitura confortável no celular */
-        .sidebar:has(.section-tab[data-panel="auto"].active) {
-            width: min(760px, 66vw);
-            flex: 0 0 min(760px, 66vw);
-            transition: width .2s ease;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) {
-            display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-            align-items: start;
-            gap: 14px;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) > [data-panel-content="auto"] {
-            min-width: 0;
-            margin: 0;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) .field-panel,
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) .lookup-panel {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 14px !important;
-            border: 1px solid #dbe3ee;
-            border-radius: 10px;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) #autofill-text {
-            box-sizing: border-box;
-            width: 100%;
-            height: 190px !important;
-            min-height: 190px !important;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) #lookup-report {
-            box-sizing: border-box;
-            width: 100%;
-            height: 130px !important;
-            min-height: 130px !important;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) #lookup-summary {
-            box-sizing: border-box;
-            width: 100%;
-            height: 170px !important;
-            min-height: 170px !important;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) .lookup-help {
-            line-height: 1.4;
-            margin: 6px 0 9px;
-        }
-        #form-fields:has(.field-panel[data-panel-content="auto"].active) .lookup-panel h4 {
-            margin: 12px 0 6px !important;
-            line-height: 1.35;
-        }
-        @media (max-width: 900px) {
-            .sidebar:has(.section-tab[data-panel="auto"].active) {
-                width: 100vw;
-                flex: 0 0 100vw;
-            }
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 10px;
-            }
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) #autofill-text {
-                height: 145px !important;
-                min-height: 145px !important;
-            }
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) #lookup-report {
-                height: 125px !important;
-                min-height: 125px !important;
-            }
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) #lookup-summary {
-                height: 155px !important;
-                min-height: 155px !important;
-            }
-        }
-        @media (max-width: 480px) {
-            .sidebar:has(.section-tab[data-panel="auto"].active) {
-                padding: 10px !important;
-            }
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) .field-panel,
-            #form-fields:has(.field-panel[data-panel-content="auto"].active) .lookup-panel {
-                padding: 12px !important;
-            }
-        }
-</style>
+    </style>
 </head>
 <body>
     <div class="sidebar">
@@ -873,31 +335,19 @@
             <div id="autofill-toast">✅ Campos preenchidos com sucesso!</div>
             <div class="field-grid">
                 <div class="form-group full">
-                    <label>Cole os dados do veículo e proprietário</label>
-                    <textarea id="autofill-text" rows="14" placeholder="🚗 DADOS DO VEÍCULO 🚗&#10;Placa: NVZ0256&#10;Chassi: 93YLSR6RHBJ618442&#10;Renavam: 00254823904&#10;..."></textarea>
+                    <label>Buscar por Placa (API)</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" id="autofill-placa" placeholder="Ex: ABC1234" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:4px; font-weight:bold;">
+                        <button type="button" class="btn-small" style="width:auto; margin:0; padding:0 15px;" onclick="fetchVehicleData(document.getElementById('autofill-placa').value)">BUSCAR</button>
+                    </div>
                 </div>
                 <div class="form-group full">
-                    <button type="button" class="btn-save" onclick="gerarResumoTecnico()">GERAR RESUMO TÉCNICO</button>
+                    <label>Ou cole os dados do veículo e proprietário</label>
+                    <textarea id="autofill-text" rows="8" placeholder="🚗 DADOS DO VEÍCULO 🚗&#10;Placa: NVZ0256&#10;Chassi: 93YLSR6RHBJ618442&#10;Renavam: 00254823904&#10;..."></textarea>
+                </div>
+                    <button type="button" class="btn-save" onclick="applyAutoFill()">PREENCHER AUTOMÁTICO</button>
                 </div>
             </div>
-        </section>
-
-        <section class="lookup-panel" data-panel-content="auto">
-            <h3>Consulta de dados do veículo</h3>
-            <p class="lookup-help">Consulte características técnicas pela placa. Os resultados aparecem somente nesta área e não são enviados para os campos da prévia.</p>
-            <label for="lookup-token" style="display:block;font-size:10px;font-weight:800;color:#526176;">TOKEN FETCHBRASIL</label>
-            <input id="lookup-token" type="password" autocomplete="off" placeholder="Cole aqui seu novo token">
-            <label for="lookup-plate" style="display:block;font-size:10px;font-weight:800;color:#526176;">PLACA DO VEÍCULO</label>
-            <input id="lookup-plate" type="text" maxlength="7" autocomplete="off" placeholder="Ex.: ABC1D23">
-            <button type="button" id="lookup-button" onclick="consultarVeiculo()">CONSULTAR PLACA</button>
-            <div id="lookup-status" class="lookup-status" role="status" aria-live="polite"></div>
-            <h4 style="margin:16px 0 8px;color:#334155;font-size:12px;">Relatório da consulta — editável</h4>
-            <p class="lookup-help">O relatório é gerado automaticamente com os dados veiculares e pode ser revisado e editado. Dados pessoais do proprietário são omitidos.</p>
-            <textarea id="lookup-report" rows="22" spellcheck="false" aria-label="Relatório editável da consulta" placeholder="O relatório da consulta aparecerá aqui..." style="width:100%;min-height:360px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#172338;font:12px/1.55 ui-monospace,Consolas,monospace;resize:vertical;"></textarea>
-            <h4 style="margin:14px 0 8px;color:#1e3a5f;font-size:12px;">Resumo técnico formatado — consulta informativa</h4>
-            <textarea id="lookup-summary" readonly aria-label="Resumo técnico formatado da consulta" placeholder="O resumo técnico será montado após consultar a placa." style="box-sizing:border-box;width:100%;height:220px;min-height:220px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#172338;font:11px/1.55 ui-monospace,Consolas,monospace;resize:vertical;"></textarea>
-
-            <div class="lookup-warning">Privacidade: esta tela não exibe nome, CPF/CNPJ, endereço ou dados do proprietário. O token digitado no navegador pode ser visto por quem usa as ferramentas de desenvolvedor/rede; para um site público, o mais seguro é usar um intermediário no servidor.</div>
         </section>
 
         <section class="field-panel active" data-panel-content="identificacao">
@@ -911,7 +361,7 @@
                 </div>
                 <div class="form-group">
                     <label>PLACA</label>
-                    <input type="text" id="field-placa" oninput="updatePreview('placa', this.value)" value="JXW7175">
+                    <input type="text" id="field-placa" oninput="updatePreview('placa', this.value)" onblur="fetchVehicleData(this.value)" value="JXW7175">
                 </div>
                 <div class="form-group">
                     <label>Exercício</label>
@@ -1075,21 +525,49 @@ function downloadPDF() {
         <p class="version-note">Versão Profissional v5.1 - Espécie/Tipo Atualizado</p>
         </div>
     </div>
+
     <div class="preview-area">
-        <section class="technical-card" id="ficha-tecnica" aria-live="polite">
-            <header class="technical-card-header">
-                <span class="technical-eyebrow">CONSULTA DE VEÍCULO</span>
-                <h1>Ficha técnica</h1>
-                <p>Características informativas retornadas pela consulta</p>
-            </header>
-            <div id="ficha-resultados" class="technical-grid">
-                <p class="technical-empty">Aguardando consulta do veículo...</p>
-            </div>
-            <footer>FICHA INFORMATIVA — NÃO É DOCUMENTO OFICIAL</footer>
-        </section>
+        <div class="document-container" id="printable">
+
+            <img src="lore2.0bgzada.png" class="pdf-bg" onerror="this.style.display='none'">
+
+            <div id="pv-renavam"   class="overlay-text" style="top:134.58px; left:41.41px; width:90px; height:14px; color:#000; -webkit-text-fill-color:#000; transform:translateY(0);">00936933747</div>
+            <div id="pv-placa"     class="overlay-text" style="top:169.58px; left:41.41px; width:60px; height:14px;">JXW7175</div>
+            <div id="pv-exercicio" class="overlay-text" style="top:169.58px; left:136.95px; width:36px; height:14px;">2021</div>
+            <div id="pv-ano_fab"   class="overlay-text" style="top:204.59px; left:41.41px; width:36px; height:14px;">2007</div>
+            <div id="pv-ano_mod"   class="overlay-text" style="top:204.59px; left:136.95px; width:36px; height:14px;">2008</div>
+            <div id="pv-crv"       class="overlay-text" style="top:247.04px; left:41.41px; width:110px; height:14px;">164123553334</div>
+
+            <div id="pv-seguranca" class="overlay-text" style="top:343.04px; left:41.41px; width:90px; height:14px; color:#000; -webkit-text-fill-color:#000; transform:translateY(0);">35897514420</div>
+            <div id="pv-cat"       class="overlay-text" style="top:343.04px; left:216.41px; width:28px; height:14px;">***</div>
+            <div id="pv-marca"     class="overlay-text" style="top:390.04px; left:41.41px; width:150px; height:14px;">HONDA/CG 150 SPORT</div>
+            <div id="pv-especie"   class="overlay-text" style="top:437.04px; left:41.41px; width:180px; height:14px;">PASSAGEIRO MOTOCICLETA</div>
+            <div id="pv-placa_ant" class="overlay-text" style="top:484.04px; left:41.41px; width:90px; height:14px;">*******/**</div>
+            <div id="pv-chassi"    class="overlay-text" style="top:484.04px; left:174.12px; width:140px; height:14px;">9C2KC08608R001962</div>
+            <div id="pv-cor"       class="overlay-text" style="top:531.05px; left:41.41px; width:44px; height:14px;">CINZA</div>
+            <div id="pv-combustivel" class="overlay-text" style="top:531.05px; left:136.95px; width:70px; height:14px;">GASOLINA</div>
+
+            <div id="pv-categoria"  class="overlay-text" style="top:96.31px; left:421.67px; width:82px; height:14px;">PARTICULAR</div>
+            <div id="pv-capacidade" class="overlay-text" style="top:115.98px; left:679.85px; width:28px; height:14px;">*.*</div>
+            <div id="pv-potencia"   class="overlay-text" style="top:150.98px; left:421.67px; width:70px; height:14px;">15CV/149</div>
+            <div id="pv-peso_bruto" class="overlay-text" style="top:150.98px; left:679.85px; width:28px; height:14px;">0.0</div>
+            <div id="pv-motor"      class="overlay-text" style="top:185.99px; left:421.67px; width:105px; height:14px;">KC08E68001962</div>
+            <div id="pv-cmt"        class="overlay-text" style="top:185.99px; left:604.83px; width:28px; height:14px;">*.*</div>
+            <div id="pv-eixos"      class="overlay-text" style="top:185.99px; left:672.63px; width:14px; height:14px;">*</div>
+            <div id="pv-lotacao"    class="overlay-text" style="top:185.99px; left:718.08px; width:28px; height:14px;">02P</div>
+            <div id="pv-carroceria" class="overlay-text" style="top:220.99px; left:421.67px; width:110px; height:14px;">NãO APLICAVEL</div>
+            <div id="pv-nome"       class="overlay-text" style="top:253.78px; left:421.67px; width:155px; height:14px;">JANDEILSON DA SILVA</div>
+            <div id="pv-cpf"        class="overlay-text" style="top:296.00px; left:617.28px; width:112px; height:14px;">980.044.682-68</div>
+            <div id="pv-local"      class="overlay-text" style="top:343.04px; left:421.67px; width:80px; height:14px;">MANAUS AM</div>
+            <div id="pv-data"       class="overlay-text" style="top:343.04px; left:679.85px; width:82px; height:14px;">29/06/2021</div>
+
+            <div id="pv-hash_emissao" class="overlay-text" style="top:555px; left:41.40px; width:320px; height:10px; font-family:Arial,Helvetica,sans-serif; font-weight:400; font-size:6px; line-height:1;"></div>
+            <div id="pv-obs" class="overlay-text multiline" style="top:589.79px; left:37.41px; width:260px; height:14px;">SEM OBSERVAÇÕES</div>
+
+        </div>
     </div>
 
-<script>
+    <script>
         // ─── SYNC QUICK EDIT ──────────────────────────────────────────────────────────
         function syncQuick(id, value) {
             const panelInput = document.getElementById('field-' + id);
@@ -1108,181 +586,8 @@ function downloadPDF() {
         function showPanel(panel) {
             document.querySelectorAll('.section-tab').forEach(tab =>
                 tab.classList.toggle('active', tab.dataset.panel === panel));
-            document.querySelectorAll('.field-panel, .lookup-panel').forEach(section =>
+            document.querySelectorAll('.field-panel').forEach(section =>
                 section.classList.toggle('active', section.dataset.panelContent === panel));
-        }
-
-        // Consulta independente de dados técnicos — não preenche nem altera a prévia.
-        async function consultarVeiculo() {
-            const tokenEl = document.getElementById('lookup-token');
-            const plateEl = document.getElementById('lookup-plate');
-            const button = document.getElementById('lookup-button');
-            const status = document.getElementById('lookup-status');
-            const results = document.getElementById('lookup-results');
-            const token = (tokenEl?.value || '').trim();
-            const placa = (plateEl?.value || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
-
-            if (results) results.replaceChildren();
-            if (!token) { status.textContent = 'Informe seu token FetchBrasil.'; tokenEl?.focus(); return; }
-            if (!/^[A-Z0-9]{7}$/.test(placa)) { status.textContent = 'Digite uma placa válida com 7 caracteres.'; plateEl?.focus(); return; }
-
-            button.disabled = true;
-            button.textContent = 'CONSULTANDO...';
-            status.textContent = 'Aguardando resposta da FetchBrasil...';
-            try {
-                const url = new URL('https://api.fetchbrasil.pro/');
-                url.searchParams.set('token', token);
-                url.searchParams.set('api', 'placa_serpro');
-                url.searchParams.set('query', placa);
-                const response = await fetch(url.toString(), { method: 'GET', headers: { 'Accept': 'application/json' } });
-                if (!response.ok) throw new Error('A API respondeu com HTTP ' + response.status + '.');
-                const payload = await response.json();
-
-                function localizarRegistro(obj, depth = 0) {
-                    if (!obj || typeof obj !== 'object' || depth > 4) return null;
-                    if (!Array.isArray(obj) && (obj.placa || obj.descricaoMarcaModelo || obj.anoModelo)) return obj;
-                    for (const value of Object.values(obj)) {
-                        const found = localizarRegistro(value, depth + 1);
-                        if (found) return found;
-                    }
-                    return null;
-                }
-                const registro = localizarRegistro(payload);
-                if (!registro) {
-                    const msg = payload?.mensagem || payload?.message || payload?.erro || 'A resposta não trouxe dados de veículo reconhecíveis.';
-                    throw new Error(String(msg));
-                }
-
-                const campos = [
-                    ['Placa', registro.placa],
-                    ['Marca / modelo', registro.descricaoMarcaModelo],
-                    ['Ano de fabricação', registro.anoFabricacao],
-                    ['Ano do modelo', registro.anoModelo],
-                    ['Cor', registro.descricaoCor],
-                    ['Combustível', registro.descricaoCombustivel],
-                    ['Tipo', registro.descricaoTipoVeiculo],
-                    ['Espécie', registro.descricaoEspecieVeiculo],
-                    ['Categoria', registro.descricaoCategoria],
-                    ['Potência', registro.potencia],
-                    ['Cilindradas', registro.cilindradas],
-                    ['Lotação', registro.lotacao]
-                ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
-
-                if (!campos.length) throw new Error('A consulta foi respondida, mas não há características disponíveis para exibir.');
-                const ficha = document.getElementById('ficha-resultados');
-
-if (ficha) {
-    ficha.replaceChildren();
-
-    for (const [label, value] of campos) {
-        const linha = document.createElement('p');
-
-        const titulo = document.createElement('strong');
-        titulo.textContent = label + ': ';
-
-        const conteudo = document.createElement('span');
-        conteudo.textContent = String(value);
-
-        linha.append(titulo, conteudo);
-        ficha.append(linha);
-    }
-}
-                const get = (...keys) => {
-                    for (const key of keys) {
-                        const value = registro[key];
-                        if (value !== undefined && value !== null && String(value).trim() !== '') return String(value).trim();
-                    }
-                    return '-';
-                };
-                const yesNo = (...keys) => get(...keys);
-                const anoFab = get('anoFabricacao', 'ano_fabricacao');
-                const anoMod = get('anoModelo', 'ano_modelo');
-                const reportLines = [
-                    '🚙 DADOS DO VEÍCULO 🚙',
-                    'Placa: ' + get('placa'),
-                    'Chassi: ' + get('chassi', 'numeroChassi'),
-                    'Renavam: ' + get('codigoRenavam', 'renavam'),
-                    'Situação: ' + get('descricaoSituacao', 'situacao', 'situacaoVeiculo'),
-                    'Modelo: ' + get('descricaoMarcaModelo', 'marcaModelo', 'modelo'),
-                    'Tipo: ' + get('descricaoTipoVeiculo', 'tipoVeiculo'),
-                    'Cor: ' + get('descricaoCor', 'cor'),
-                    'Categoria: ' + get('descricaoCategoria', 'categoria'),
-                    'Ano Fab/Mod: ' + anoFab + ' / ' + anoMod,
-                    'Combustível: ' + get('descricaoCombustivel', 'combustivel'),
-                    'Potência: ' + get('potencia'),
-                    'Cilindradas: ' + get('cilindradas'),
-                    'Lotação: ' + get('lotacao'),
-                    'Número do Motor: ' + get('numeroMotor', 'motor'),
-                    'Carroceria: ' + get('descricaoCarroceria', 'carroceria'),
-                    'Emplacamento: ' + get('municipioEmplacamento', 'municipio') + '/' + get('ufEmplacamento', 'uf'),
-                    '',
-                    '🚢 IMPORTAÇÃO 🚢',
-                    'Procedência: ' + get('descricaoProcedencia', 'procedencia'),
-                    'Importador: ' + get('nomeImportador', 'importador'),
-                    'País Transferência: ' + get('paisTransferencia'),
-                    'Processo: ' + get('numeroProcesso', 'processo'),
-                    '',
-                    '⛔ RESTRIÇÕES & INDICADORES ⛔',
-                    'Restrição 1: ' + get('restricao1', 'descricaoRestricao1'),
-                    'Restrição 2: ' + get('restricao2', 'descricaoRestricao2'),
-                    'Restrição 3: ' + get('restricao3', 'descricaoRestricao3'),
-                    'Restrição 4: ' + get('restricao4', 'descricaoRestricao4'),
-                    'Multa Renainf: ' + yesNo('indicadorMultaRenainf', 'multaRenainf'),
-                    'Renajud: ' + yesNo('indicadorRenajud', 'renajud'),
-                    'Comunicação Venda: ' + yesNo('indicadorComunicacaoVenda', 'comunicacaoVenda'),
-                    'Roubo/Furto: ' + yesNo('indicadorRouboFurto', 'rouboFurto'),
-                    'Leilão: ' + yesNo('indicadorLeilao', 'leilao'),
-                    'Pendência Emissão: ' + yesNo('indicadorPendenciaEmissao', 'pendenciaEmissao'),
-                    'Alarme: ' + yesNo('indicadorAlarme', 'alarme'),
-                    '',
-                    '📄 DOCUMENTOS 📄',
-                    'Data Emissão CRV: ' + get('dataEmissaoCRV', 'dataEmissaoCrv'),
-                    'CRLV Nº: ' + get('numeroCRLV', 'numeroCrlv'),
-                    'Ano Licenciamento: ' + get('anoLicenciamento'),
-                    '',
-                    'ℹ️ OUTROS ℹ️',
-                    'Serviço Consultado: ' + get('servicoConsultado', 'servico'),
-                    'Restrição RFB: ' + get('restricaoRFB', 'restricaoRfb'),
-                    'Recall 1: ' + get('recall1'),
-                    'Recall 2: ' + get('recall2'),
-                    'Recall 3: ' + get('recall3'),
-                    'Recall 4: ' + get('recall4')
-                ];
-                const report = document.getElementById('lookup-report');
-                const textoRelatorio = reportLines.join('\n');
-                if (report) report.value = textoRelatorio;
-
-                // Resumo técnico separado; não inclui dados pessoais do proprietário.
-                const summaryFields = [
-                    ['⚙️ RENAVAM', get('codigoRenavam', 'renavam')],
-                    ['⚠️ PLACA', get('placa')],
-                    ['🏭 ANO FABRICAÇÃO', anoFab],
-                    ['🏭 ANO MODELO', anoMod],
-                    ['✅ MARCA MODELO', get('descricaoMarcaModelo', 'marcaModelo', 'modelo')],
-                    ['🚙 ESPÉCIE / TIPO', get('descricaoEspecieVeiculo', 'especie') + ' ' + get('descricaoTipoVeiculo', 'tipoVeiculo')],
-                    ['🔧 CHASSI', get('chassi', 'numeroChassi')],
-                    ['🎨 COR', get('descricaoCor', 'cor')],
-                    ['⛽ COMBUSTÍVEL', get('descricaoCombustivel', 'combustivel')],
-                    ['📂 CATEGORIA', get('descricaoCategoria', 'categoria')],
-                    ['⚡ CILINDRADA', get('cilindradas')],
-                    ['💪 POTÊNCIA', get('potencia')],
-                    ['🔩 MOTOR', get('numeroMotor', 'motor')],
-                    ['👥 LOTAÇÃO', get('lotacao')],
-                    ['🧳 CARROCERIA', get('descricaoCarroceria', 'carroceria')]
-                ];
-                const summary = document.getElementById('lookup-summary');
-                if (summary) summary.value = summaryFields.map(([label, value]) => label + ': ' + value).join('\n')
-                    + '\n\nℹ️ RESUMO TÉCNICO INFORMATIVO — DADOS DO PROPRIETÁRIO NÃO EXIBIDOS.';
-
-                const sheetReport = document.getElementById('info-sheet-report');
-                if (sheetReport) sheetReport.value = textoRelatorio;
-                status.textContent = 'Consulta concluída. Relatório exibido no painel à direita. ' + campos.length + ' informações encontradas.';
-            } catch (error) {
-                status.textContent = 'Não foi possível concluir a consulta: ' + (error?.message || 'erro desconhecido') + ' Verifique o token, a placa e a disponibilidade da API.';
-            } finally {
-                button.disabled = false;
-                button.textContent = 'CONSULTAR PLACA';
-            }
         }
 
         function updatePreview(id, val) {
@@ -1448,34 +753,12 @@ if (ficha) {
         }
 
         function formatCombustivel(value) {
-    // só retorna exatamente o que veio
-    return value;
-}
-
-        // ─── MAPEAMENTO ESPÉCIE / TIPO ────────────────────────────────────────────────
-        // Regra: a consulta traz o "Tipo" do veículo.
-        // O campo do CRLV exibe "ESPÉCIE TIPO".
-        //
-        //  Tipo na consulta   →  Espécie (CRLV)   Tipo (CRLV)
-        //  AUTOMÓVEL          →  PASSAGEIRO        AUTOMÓVEL
-        //  CAMIONETA          →  MISTO             CAMIONETA
-        //  CAMINHONETE        →  CARGA             CAMINHONETE
-        //  UTILITÁRIO         →  MISTO             UTILITÁRIO
-        //  MOTOCICLETA        →  PASSAGEIRO        MOTOCICLETA
-        //  MOTONETA           →  PASSAGEIRO        MOTONETA
-        //  CICLOMOTOR         →  PASSAGEIRO        CICLOMOTOR
-        //  ÔNIBUS             →  PASSAGEIRO        ÔNIBUS
-        //  MICROÔNIBUS        →  PASSAGEIRO        MICROÔNIBUS
-        //  CAMINHÃO           →  CARGA             CAMINHÃO
-        //  REBOQUE            →  CARGA             REBOQUE
-        //  CAMINHÃO-TRATOR    →  CARGA             CAMINHÃO-TRATOR
+            return value;
+        }
 
         function formatEspecieTipo(value) {
             if (!value || String(value).trim() === '') return value;
-
             const n = normalizeKey(value);
-
-            // Mapa: chave normalizada → resultado final no documento
             const map = [
                 { key: 'CAMINHAO TRATOR', result: 'CARGA CAMINHÃO-TRATOR' },
                 { key: 'MICROONIBUS',     result: 'PASSAGEIRO MICROÔNIBUS' },
@@ -1490,12 +773,9 @@ if (ficha) {
                 { key: 'REBOQUE',         result: 'CARGA REBOQUE'          },
                 { key: 'ONIBUS',          result: 'PASSAGEIRO ÔNIBUS'      },
             ];
-
             for (const { key, result } of map) {
                 if (n.includes(key)) return result;
             }
-
-            // Se não reconheceu, devolve o valor original
             return value;
         }
 
@@ -1527,102 +807,15 @@ if (ficha) {
             return str;
         }
 
-        // Gera uma ficha técnica informativa independente.
-        // Não preenche a prévia de documento oficial nem exibe dados pessoais/identificadores.
-        function gerarResumoTecnico() {
-            const raw = document.getElementById('autofill-text')?.value || '';
-            const data = parseAutoFillText(raw);
-            const get = (...keys) => getData(data, keys);
-            const anoFabMod = get('ANO FAB/MOD', 'ANO FAB MOD', 'ANO FABRICACAO/MODELO', 'ANO FABRICACAO E MODELO');
-            let anoFab = get('ANO FABRICACAO', 'ANO DE FABRICACAO', 'ANO FAB');
-            let anoMod = get('ANO MODELO', 'ANO MOD');
-            if (anoFabMod) {
-                const parts = anoFabMod.split(/\\s*[\\/-]\\s*/);
-                anoFab = anoFab || parts[0] || '';
-                anoMod = anoMod || parts[1] || '';
-            }
-            const especie = get('ESPECIE', 'ESPECIE VEICULO');
-            const tipo = get('TIPO VEICULO', 'TIPO DE VEICULO', 'TIPO');
-            const especieTipo = [especie, tipo].filter(Boolean).join(' / ') || get('ESPECIE TIPO', 'ESPECIE/TIPO');
-            const potencia = get('POTENCIA/CILINDRADA', 'POTENCIA CILINDRADA', 'POTENCIA', 'POT');
-            const cilindrada = get('CILINDRADA', 'CILINDRADAS', 'CILINDRADA CC', 'CC');
-            const potenciaCilindrada = potencia && cilindrada
-                ? (potencia.includes('/') ? potencia : potencia + ' / ' + cilindrada)
-                : (potencia || cilindrada);
-            const campos = [
-                ['MARCA / MODELO', get('MARCA MODELO', 'MARCA/MODELO', 'DESCRICAO MARCA MODELO', 'MARCA E MODELO')],
-                ['ANO DE FABRICAÇÃO', anoFab],
-                ['ANO DO MODELO', anoMod],
-                ['ESPÉCIE / TIPO', especieTipo],
-                ['COR PREDOMINANTE', get('COR', 'COR PREDOMINANTE')],
-                ['COMBUSTÍVEL', get('COMBUSTIVEL', 'COMBUSTIVEL VEICULO')],
-                ['CATEGORIA', get('CATEGORIA', 'CATEGORIA USO')],
-                ['CAPACIDADE', get('CAPACIDADE', 'CAPACIDADE PASSAGEIROS')],
-                ['POTÊNCIA / CILINDRADA', potenciaCilindrada],
-                ['PESO BRUTO TOTAL', get('PESO BRUTO TOTAL', 'PBT', 'PESO BRUTO')],
-                ['MOTOR — DADOS TÉCNICOS', get('MOTOR', 'TIPO MOTOR')],
-                ['CMT', get('CMT')],
-                ['EIXOS', get('EIXOS', 'NUMERO DE EIXOS')],
-                ['LOTAÇÃO', get('LOTACAO', 'QUANTIDADE DE PASSAGEIROS', 'CAPACIDADE PASSAGEIROS')],
-                ['CARROCERIA', get('CARROCERIA', 'TIPO CARROCERIA')],
-                ['MUNICÍPIO / UF', get('CIDADE/UF', 'MUNICIPIO/UF', 'MUNICIPIO', 'LOCAL DE EMISSAO', 'EMPLACAMENTO')],
-                ['DATA DE REFERÊNCIA', get('DATA EMISSAO', 'DATA DE EMISSAO', 'DATA')],
-                ['OBSERVAÇÕES TÉCNICAS', get('OBSERVACOES', 'OBSERVACAO', 'OBSERVACOES DO VEICULO')]
-            ];
-            const grid = document.getElementById('technical-sheet-grid');
-            const resumo = document.getElementById('lookup-summary');
-            const highlight = document.getElementById('technical-highlight');
-            if (!raw.trim()) {
-                if (grid) grid.innerHTML = '<div class="technical-empty">Cole os dados técnicos na aba “Auto preencher” e tente novamente.</div>';
-                if (resumo) resumo.value = 'Cole os dados técnicos do veículo e clique em GERAR FICHA TÉCNICA.';
-                const statusVazio = document.getElementById('lookup-status');
-                if (statusVazio) statusVazio.textContent = 'Nenhum dado foi informado.';
-                return;
-            }
-            const valor = v => String(v || '').trim() || 'Não informado';
-            if (grid) {
-                grid.innerHTML = campos.map(([label, value]) =>
-                    '<div class="technical-item"><span>' + label + '</span><strong>' + valor(value).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])) + '</strong></div>'
-                ).join('');
-            }
-            if (highlight) {
-                const marca = get('MARCA MODELO', 'MARCA/MODELO', 'DESCRICAO MARCA MODELO', 'MARCA E MODELO');
-                highlight.textContent = marca ? marca : 'Ficha técnica do veículo — dados organizados';
-            }
-            if (resumo) {
-                resumo.value = 'FICHA TÉCNICA INFORMATIVA DO VEÍCULO\\n\\n'
-                    + campos.map(([label, value]) => label + ': ' + valor(value)).join('\\n')
-                    + '\\n\\nFicha informativa independente — não é documento oficial.';
-            }
-            const status = document.getElementById('lookup-status');
-            if (status) status.textContent = 'Ficha técnica exibida no painel à direita.';
-            const toast = document.getElementById('autofill-toast');
-            if (toast) {
-                toast.textContent = 'Ficha técnica preenchida no painel à direita.';
-                toast.style.display = 'block';
-                setTimeout(() => { toast.style.display = 'none'; }, 3500);
-            }
-        }
-
-        // ─── AUTO PREENCHER ───────────────────────────────────────────────────────────
         function applyAutoFill() {
             const raw  = document.getElementById('autofill-text')?.value || '';
             const data = parseAutoFillText(raw);
-
-            // ── Renavam / CRV / Placa ──
             setVehicleFieldValue('renavam', formatRenavam(getData(data, ['RENAVAM'])));
             setVehicleFieldValue('crv',     getData(data, ['NUM CRV', 'NUMERO CRV', 'CRLV N', 'CRV', 'EMISSAO ULTIMO CRV']));
             setVehicleFieldValue('placa',   getData(data, ['PLACA']));
-
-            // ── Exercício ──
-            const exercicioRaw = getData(data, [
-                'ANO LICENCIAMENTO', 'ANOEXERCICIOLICENCIAMENTOPAGO',
-                'DATA EMISSAO CRV', 'DATAEMISSAOCRLV'
-            ]);
+            const exercicioRaw = getData(data, ['ANO LICENCIAMENTO', 'ANOEXERCICIOLICENCIAMENTOPAGO', 'DATA EMISSAO CRV', 'DATAEMISSAOCRLV']);
             const exercicioAno = extractYear(exercicioRaw) || exercicioRaw;
             if (exercicioAno) setFieldValue('exercicio', exercicioAno);
-
-            // ── Anos fab/mod ──
             const anoFabMod = getData(data, ['ANO FAB/MOD', 'ANO FAB MOD']);
             if (anoFabMod) {
                 const parts = anoFabMod.split(/\s*[\/\-]\s*/);
@@ -1634,56 +827,34 @@ if (ficha) {
                 if (fabRaw) setFieldValue('ano_fab', extractYear(fabRaw) || fabRaw);
                 if (modRaw) setFieldValue('ano_mod', extractYear(modRaw) || modRaw);
             }
-
-            // ── Veículo ──
-            const marcaModelo = getData(data, ['MARCA/MODELO', 'MODELO'])
-                || [getData(data, ['MARCA']), getData(data, ['MODELO'])].filter(Boolean).join('/');
-
-            // Tipo do veículo vindo da consulta
-            const tipoConsulta = getData(data, [
-                'TIPO', 'ESPECIE/TIPO', 'ESPECIE', 'TIPO DE VEICULO', 'CATEGORIA'
-            ]);
-
-            // Converte tipo → "ESPÉCIE TIPO" conforme tabela
+            const marcaModelo = getData(data, ['MARCA/MODELO', 'MODELO']) || [getData(data, ['MARCA']), getData(data, ['MODELO'])].filter(Boolean).join('/');
+            const tipoConsulta = getData(data, ['TIPO', 'ESPECIE/TIPO', 'ESPECIE', 'TIPO DE VEICULO', 'CATEGORIA']);
             const especieFormatada = formatEspecieTipo(tipoConsulta);
-
             setVehicleFieldValue('marca',    marcaModelo);
             setVehicleFieldValue('especie',  especieFormatada);
             setVehicleFieldValue('chassi',   getData(data, ['CHASSI']));
             setVehicleFieldValue('cor',      getData(data, ['COR']));
             setVehicleFieldValue('combustivel', formatCombustivel(getData(data, ['COMBUSTIVEL'])));
-
-            // ── Técnico ──
             const categoriaConsulta = getData(data, ['CATEGORIA']);
             const categoriaFmt = normalizeKey(categoriaConsulta);
             const categoriaTipoVeiculo = ['AUTOMOVEL','MOTOCICLETA','CAMINHONETE','CAMIONETA','UTILITARIO','CAMINHAO'].includes(categoriaFmt);
             setVehicleFieldValue('categoria', categoriaTipoVeiculo ? 'PARTICULAR' : (categoriaConsulta || 'PARTICULAR'));
-
             const potenciaRaw   = getData(data, ['POTENCIA', 'POT']);
             const cilindradaRaw = getData(data, ['CILINDRADA', 'CILINDRADAS', 'CC']);
             const potenciaFmt   = formatPotenciaCilindrada(potenciaRaw, cilindradaRaw);
             if (potenciaFmt) setFieldValue('potencia', potenciaFmt);
-
             setVehicleFieldValue('lotacao',    formatLotacao(getData(data, ['LOTACAO', 'QUANTIDADE DE PASSAGEIROS'])));
             setVehicleFieldValue('motor',      getData(data, ['MOTOR', 'NUM MOTOR', 'NUMERO DO MOTOR']));
             setVehicleFieldValue('peso_bruto', getData(data, ['PESO BRUTO TOTAL', 'PBT', 'PESO BRUTO']));
             setVehicleFieldValue('cmt',        getData(data, ['CMT']));
             setVehicleFieldValue('eixos',      getData(data, ['EIXOS']));
             setVehicleFieldValue('carroceria', getData(data, ['CARROCERIA']));
-
             const placaAnt = getData(data, ['PLACA ANTERIOR', 'PLACA ANT']);
             if (placaAnt) setVehicleFieldValue('placa_ant', placaAnt, '*******/**');
-
-            // ── Proprietário ──
             setFieldValue('nome', getData(data, ['NOME', 'PROPRIETARIO']));
             const docRaw = getData(data, ['CPF/CNPJ', 'CPF', 'CNPJ', 'DOCUMENTO']);
             if (docRaw) setFieldValue('cpf', formatCpfCnpj(docRaw));
-
-            // ── Local / UF ──
-            const cidadeUfRaw = getData(data, [
-                'CIDADE/UF', 'EMPLACAMENTO', 'MUNICIPIO REGISTRO', 'MUNICIPIO',
-                'LOCAL DE EMISSAO'
-            ]);
+            const cidadeUfRaw = getData(data, ['CIDADE/UF', 'EMPLACAMENTO', 'MUNICIPIO REGISTRO', 'MUNICIPIO', 'LOCAL DE EMISSAO']);
             if (cidadeUfRaw) {
                 const city = splitCidadeUf(cidadeUfRaw);
                 const localInput  = document.getElementById('field-local');
@@ -1692,20 +863,14 @@ if (ficha) {
                 if (estadoInput && city.estado) estadoInput.value = city.estado;
                 updatePreview('local', `${city.local} ${city.estado}`.trim());
             }
-
-            // ── Data de emissão ──
             const dataRaw = getData(data, ['DATA EMISSAO CRV', 'DATA EMISSAO', 'DATA']);
             if (dataRaw) setFieldValue('data', formatDate(dataRaw));
-
-            // ── Toast ──
             const toast = document.getElementById('autofill-toast');
             if (toast) {
                 toast.style.display = 'block';
                 setTimeout(() => { toast.style.display = 'none'; }, 3000);
             }
         }
-
-        // ─── GERADORES ────────────────────────────────────────────────────────────────
 
         function generateRenavam() {
             setFieldValue('renavam', String(Math.floor(Math.random() * 100000000000)).padStart(11, '0'));
@@ -1727,7 +892,6 @@ if (ficha) {
             if (el) el.innerText = `DETRAN - ${estado}${secondVia ? ' - 2ª VIA' : ''}`;
         }
 
-        // ─── INIT ─────────────────────────────────────────────────────────────────────
         fillCurrentDates();
         (function initQuickCards() {
             const dataEl = document.getElementById('field-data');
@@ -1737,6 +901,61 @@ if (ficha) {
             const quickEx = document.getElementById('quick-exercicio');
             if (exercicioEl && quickEx) quickEx.value = exercicioEl.value;
         })();
+
+        async function fetchVehicleData(placa) {
+            if (!placa || placa.length < 7) return;
+            const toast = document.getElementById('autofill-toast');
+            if (toast) {
+                toast.style.display = 'block';
+                toast.innerText = '🔍 Buscando dados da placa...';
+                toast.style.background = '#0284c7';
+            }
+            try {
+                const response = await fetch(`http://api.fetchbrasil.pro/?token=FB-5CD1-6BB9-F6BC-3CDF&api=placa_serpro&query=${placa}`);
+                if (!response.ok) throw new Error('Veículo não encontrado');
+                const data = await response.json();
+                
+                // Mapeamento FetchBrasil / Serpro
+                setVehicleFieldValue('renavam', formatRenavam(data.renavam));
+                setVehicleFieldValue('crv', data.crv);
+                setVehicleFieldValue('placa', data.placa);
+                setFieldValue('exercicio', data.exercicio);
+                setFieldValue('ano_fab', data.ano_fabricacao);
+                setFieldValue('ano_mod', data.ano_modelo);
+                
+                const marcaModelo = `${data.marca || ''}/${data.modelo || ''}`.replace(/^\/|\/$/g, '');
+                setVehicleFieldValue('marca', marcaModelo);
+                setVehicleFieldValue('especie', formatEspecieTipo(data.tipo_veiculo));
+                setVehicleFieldValue('chassi', data.chassi);
+                setVehicleFieldValue('cor', data.cor);
+                setVehicleFieldValue('combustivel', formatCombustivel(data.combustivel));
+                setVehicleFieldValue('categoria', data.categoria || 'PARTICULAR');
+                setFieldValue('potencia', formatPotenciaCilindrada(data.potencia, data.cilindrada));
+                setVehicleFieldValue('lotacao', formatLotacao(data.lotacao));
+                setVehicleFieldValue('motor', data.motor);
+                setFieldValue('nome', data.proprietario_nome);
+                if (data.cpf) setFieldValue('cpf', formatCpfCnpj(data.cpf));
+                
+                if (data.cidade && data.uf) {
+                    document.getElementById('field-local').value = data.cidade;
+                    document.getElementById('field-estado').value = data.uf;
+                    updatePreview('local', `${data.cidade} ${data.uf}`);
+                }
+
+                if (toast) {
+                    toast.innerText = '✅ Dados importados via API!';
+                    toast.style.background = '#16a34a';
+                    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+                }
+            } catch (err) {
+                if (toast) {
+                    toast.innerText = '❌ Erro ao buscar placa';
+                    toast.style.background = '#dc2626';
+                    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+                }
+                console.error('Erro API:', err);
+            }
+        }
     </script>
 </body>
 </html>
