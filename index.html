@@ -259,7 +259,7 @@
         <div class="sidebar-header">
             <h2>Dashboard de Edição</h2>
             <p>Selecione uma área, edite os campos e acompanhe o documento.</p>
-        </div>
+            </div>
         <div class="dashboard-summary">
             <div class="summary-card">
                 <span>Placa</span>
@@ -273,7 +273,7 @@
                 <span>Proprietário</span>
                 <strong id="sum-nome">JANDEILSON DA SILVA</strong>
             </div>
-        </div>
+            </div>
         <div style="background:#fff3cd;border:1.5px solid #f59e0b;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
             <div style="font-size:11px;font-weight:800;color:#92400e;text-transform:uppercase;margin-bottom:10px;">⚡ Edição rápida</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
@@ -286,7 +286,7 @@
                     <input type="text" id="quick-data" oninput="syncQuick('data',this.value)" placeholder="dd/mm/aaaa" style="width:100%;padding:10px 8px;border:2px solid #f59e0b;border-radius:6px;font-size:15px;font-weight:900;text-align:center;box-sizing:border-box;color:#0f172a;">
                 </div>
             </div>
-        </div>
+         </div>
 
         <div class="section-tabs">
             <button type="button" class="section-tab active" data-panel="identificacao" onclick="showPanel('identificacao')">Identificação</button>
@@ -483,7 +483,7 @@
             <button class="btn-save" onclick="downloadPDF()">⬇ BAIXAR CRLV-e.pdf</button>
         </div>
         <p class="version-note">Versão Profissional v5.1 - Espécie/Tipo Atualizado</p>
-    </div>
+     </div>
 
     <div class="preview-area">
         <div class="document-container" id="printable">
@@ -557,7 +557,8 @@
             }
             const previewEl = document.getElementById('pv-' + id);
             if (previewEl) previewEl.innerText = val;
-            const summaryEl = document.getElementById('sum-'<channel|>if (summaryEl) summaryEl.innerText = val || '-';
+                const summaryEl = document.getElementById('sum-' + id);
+                if (summaryEl) summaryEl.innerText = val || '-';
         }
 
         function normalizeEstado(value) {
