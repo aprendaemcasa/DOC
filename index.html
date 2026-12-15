@@ -301,17 +301,17 @@
                 <h3>Preenchimento automático</h3>
                 <div id="autofill-toast">✅ Campos preenchidos com sucesso!</div>
                 <div class="field-grid">
-<div class="form-group">
-    <label>Consultar Placa via API</label>
-    <div style="display:flex; gap:8px;">
-        <input type="text" id="autofill-placa" placeholder="ABC1234" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:4px; font-weight:bold;">
-        <button type="button" class="btn-small" style="width:auto; margin:0; white-space:nowrap;" onclick="fetchVehicleData(document.getElementById('autofill-placa').value)">CONSULTAR</button>
-    </div>
-</div>
-<div class="form-group full">
-    <label>Cole os dados do veículo e proprietário</label>
-    <textarea id="autofill-text" rows="10" placeholder="🚗 DADOS DO VEÍCULO..."></textarea>
-</div>
+                    <div class="form-group">
+                        <label>Consultar Placa via API</label>
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="autofill-placa" placeholder="ABC1234" style="flex:1; padding:8px; border:1px solid #ccc; border-radius:4px; font-weight:bold;">
+                            <button type="button" class="btn-small" style="width:auto; margin:0; white-space:nowrap;" onclick="fetchVehicleData(document.getElementById('autofill-placa').value)">CONSULTAR</button>
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label>Cole os dados do veículo e proprietário</label>
+                        <textarea id="autofill-text" rows="10" placeholder="🚗 DADOS DO VEÍCULO..."></textarea>
+                    </div>
                     <div class="form-group full">
                         <button type="button" class="btn-save" onclick="applyAutoFill()">PREENCHER AUTOMÁTICO</button>
                     </div>
@@ -487,7 +487,9 @@
 
     <div class="preview-area">
         <div class="document-container" id="printable">
-            <img src="lore2.0bgzada.png" class="pdf-bg" onerror="this.style.display='none'">
+            <!-- IMAGEM CORRIGIDA PARA O NOME DO REPOSITÓRIO -->
+            <img src="PDF-e3_2.png" class="pdf-bg" onerror="this.style.display='none'">
+            
             <div id="pv-renavam" class="overlay-text" style="top:134.58px; left:41.41px; width:90px; height:14px;">00936933747</div>
             <div id="pv-placa" class="overlay-text" style="top:169.58px; left:41.41px; width:60px; height:14px;">JXW7175</div>
             <div id="pv-exercicio" class="overlay-text" style="top:169.58px; left:136.95px; width:36px; height:14px;">2021</div>
@@ -555,8 +557,7 @@
             }
             const previewEl = document.getElementById('pv-' + id);
             if (previewEl) previewEl.innerText = val;
-            const summaryEl = document.getElementById('sum-' + id);
-            if (summaryEl) summaryEl.innerText = val || '-';
+            const summaryEl = document.getElementById('sum-'<channel|>if (summaryEl) summaryEl.innerText = val || '-';
         }
 
         function normalizeEstado(value) {
@@ -751,7 +752,7 @@ Recall 4: ${data.recall4 || '-'}`;
                 'lotacao': ['LOTAÇÃO', 'LOTACAO', 'LOTAÇAO'],
                 'motor': ['NÚMERO DO MOTOR', 'NUMERO DO MOTOR', 'MOTOR'],
                 'carroceria': ['CARROCERIA', 'CARROCERIA:'],
-                'nome': ['NOME', 'PROPRIETARIO', 'NOME DO PROPRIETARIO', 'PROPRIETÁRIO NOME'],
+                'nome': ['NOME', 'PROPRIETARIO', 'NOME DO PROPRIETÁRIO', 'PROPRIETÁRIO NOME'],
                 'cpf': ['DOCUMENTO', 'CPF', 'CNPJ', 'PROPRIETÁRIO DOCUMENTO', 'DOCUMENTO PROPRIETARIO'],
                 'situacao': ['SITUAÇÃO', 'SITUACAO']
             };
