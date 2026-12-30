@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Consulta Veicular e Marca-d'água</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f3f5f9}
+*{box-sizing:border-box}body{margin:0;padding:24px}
+main{max-width:1050px;margin:auto}.top{margin-bottom:20px}
+h1{font-size:25px;margin:0 0 8px}.sub{color:#586174;margin:0;line-height:1.5}
+.panel{background:#fff;border:1px solid #dce2ec;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #1c2b4410}
+label{display:block;font-weight:700;margin-bottom:9px}
+textarea{width:100%;min-height:280px;resize:vertical;border:1px solid #cbd3df;border-radius:10px;padding:13px;font:13px/1.5 Consolas,monospace;color:#172033}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer;background:#155eef;color:#fff}
+button.secondary{background:#e9eef7;color:#1c2b44}button:active{transform:translateY(1px)}
+.history-item{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #e5e9f0}
+.history-info{min-width:0;overflow-wrap:anywhere}.history-info strong{display:block}.history-info small{color:#697386}
+.history-actions{display:flex;gap:7px;flex-wrap:wrap}.history-actions button{padding:8px 10px;font-size:12px}
+.outputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbfcfe;border:1px solid #dce2ec;border-radius:10px;padding:14px;min-height:220px;font:13px/1.55 Arial,sans-serif}
+h2{font-size:17px;margin:0 0 10px}.hint{font-size:12px;color:#697386;margin-top:9px}
+.error{color:#b42318;font-weight:700;margin-top:10px}
+@media(max-width:760px){body{padding:14px}.outputs{grid-template-columns:1fr}h1{font-size:22px}}
+.navlink{display:inline-block;text-decoration:none;background:#e9eef7;color:#1c2b44;padding:10px 14px;border-radius:9px;font-weight:700}
+.wm-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wm-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.wm-controls input{max-width:100%}.wm-controls small{display:block;color:#697386}
+.wm-preview-wrap{min-height:300px;background:#f7f9fc;border:1px dashed #bdc7d6;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;overflow:hidden}
+#wmCanvas{display:none;max-width:100%;max-height:520px;object-fit:contain}
+@media(max-width:760px){.wm-grid{grid-template-columns:1fr}.wm-controls{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>Central de Consulta Veicular</h1>
+    <p class="sub">Formatador de consultas e editor de marca-d'água em uma única ferramenta. O processamento acontece no seu navegador.</p>
+    <nav class="actions" aria-label="Navegação principal">
+      <a class="navlink" href="#watermarkPanel">Marca-d'água em imagem</a>
+      <a class="navlink" href="#formatterPanel">Formatador veicular</a>
+      <a class="navlink" href="#historyPanel">Histórico</a>
+    </nav>
+  </header>
+
+  <section class="panel" id="watermarkPanel">
+    <h2>Editor de marca-d'água em imagem</h2>
+    <p class="hint">Adicione uma imagem, personalize a marca e baixe uma cópia. A imagem original não é alterada.</p>
+    <div class="wm-grid">
+      <div>
+        <label for="wmFile">Buscar imagem no computador</label>
+        <input id="wmFile" type="file" accept="image/*">
+        <p class="hint">Ou tire um print e pressione <strong>Ctrl + V</strong> nesta página. Também é possível arrastar uma imagem para a área de prévia.</p>
+        <label for="wmText" style="margin-top:14px">Texto da marca-d'água</label>
+        <input id="wmText" type="text" value="DOCUMENTO DEMONSTRATIVO — SEM VALIDADE OFICIAL" style="width:100%;padding:10px;border:1px solid #cbd3df;border-radius:9px">
+        <div class="wm-controls">
+          <div><label for="wmColor">Cor</label><input id="wmColor" type="color" value="#d00000"></div>
+          <div><label for="wmOpacity">Opacidade</label><input id="wmOpacity" type="range" min="5" max="90" value="28"><small id="wmOpacityVal">28%</small></div>
+          <div><label for="wmSize">Tamanho</label><input id="wmSize" type="range" min="2" max="15" value="5"><small id="wmSizeVal">5%</small></div>
+          <div><label for="wmAngle">Inclinação</label><input id="wmAngle" type="range" min="-60" max="60" value="-25"><small id="wmAngleVal">-25°</small></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px"><input id="wmBold" type="checkbox" checked> Texto em negrito</label>
+        <label for="wmLogo" style="margin-top:14px">Logo opcional</label>
+        <input id="wmLogo" type="file" accept="image/*">
+        <div class="actions">
+          <button id="wmDownload">Baixar imagem com marca-d'água</button>
+          <button class="secondary" id="wmClear">Limpar imagem</button>
+        </div>
+      </div>
+      <div>
+        <div class="wm-preview-wrap" id="wmDropZone" tabindex="0" aria-label="Área para colar ou soltar uma imagem"><canvas id="wmCanvas"></canvas><p id="wmEmpty" class="hint">Cole seu print com Ctrl + V ou arraste uma imagem para cá.</p></div>
+      </div>
+    </div>
+    <p class="hint">A marca será incorporada à cópia exportada. Use apenas imagens e informações que você tem autorização para utilizar.</p>
+  </section>
+
+  <section class="panel" id="formatterPanel">
+    <h2>Formatador de consulta veicular</h2>
+    <label for="jsonInput">Consulta JSON</label>
+    <textarea id="jsonInput" spellcheck="false" placeholder='Cole aqui o JSON completo da consulta veicular...'></textarea>
+    <div class="actions">
+      <button id="generate">Gerar os dois blocos</button>
+      <button class="secondary" id="loadExample">Carregar exemplo</button>
+      <button class="secondary" id="clear">Limpar</button>
+    </div>
+    <div id="error" class="error" role="alert"></div>
+    <p class="hint">Processamento feito localmente no navegador. O conteúdo não é enviado a um servidor por esta página.</p>
+  </section>
+
+  <section class="panel" id="historyPanel">
+    <h2>🗂️ Histórico de consultas salvas</h2>
+    <p class="hint">As consultas ficam guardadas neste navegador e neste dispositivo, mesmo depois de fechar a página.</p>
+    <div class="actions">
+      <button class="secondary" id="refreshHistory">Atualizar histórico</button>
+      <button class="secondary" id="deleteAllHistory">Apagar todo o histórico</button>
+    </div>
+    <div id="historyList" style="margin-top:14px"></div>
+  </section>
+
+  <section class="outputs">
+    <div class="panel">
+      <h2>Bloco 1 — Resumo otimizado</h2>
+      <div id="block1" class="output">O primeiro bloco aparecerá aqui.</div>
+      <div class="actions"><button class="secondary" data-copy="block1">Copiar bloco 1</button></div>
+    </div>
+    <div class="panel">
+      <h2>Bloco 2 — Relatório completo</h2>
+      <div id="block2" class="output">O segundo bloco aparecerá aqui.</div>
+      <div class="actions"><button class="secondary" data-copy="block2">Copiar bloco 2</button></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const HISTORY_KEY = "historico_consultas_veiculares_v1";
+const readHistory = () => {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); }
+  catch { return []; }
+};
+const writeHistory = items => localStorage.setItem(HISTORY_KEY, JSON.stringify(items));
+const example = {
+  "chassi":"9BWZZZ379VT157044","placa":"MXQ9G78","codigoRenavam":"00177033681",
+  "situacao":"CIRCULACAO","descricaoMunicipioEmplacamento":"CAPIM GROSSO","ufJurisdicao":"BA",
+  "descricaoRemarcacaoChassi":"NORMAL","descricaoTipoVeiculo":"AUTOMOVEL",
+  "descricaoMarcaModelo":"VW/PARATI CL 1.6 MI","descricaoEspecieVeiculo":"PASSAGEIRO",
+  "descricaoTipoCarroceria":"NãO APLICAVEL","descricaoCor":"CINZA","descricaoCategoria":"PARTICULAR",
+  "anoModelo":1997,"anoFabricacao":1997,"potencia":90,"cilindradas":1600,
+  "descricaoCombustivel":"GASOLINA","numeroMotor":"UND109413","procedencia":"NACIONAL",
+  "descricaoTipoProprietario":"FISICA","numeroIdentificacaoProprietario":"02359068598",
+  "descricaoRestricao1":"SEM RESTRICAO","descricaoRestricao2":"SEM RESTRICAO",
+  "descricaoRestricao3":"SEM RESTRICAO","descricaoRestricao4":"SEM RESTRICAO",
+  "nomeProprietario":"SIMONE COSTA SOUZA VITALINO","lotacao":4,
+  "dataEmissaoCrv":"2021-08-17","tipoDocFaturado":"JURIDICA","numeroIdFaturamento":"08816563000164",
+  "ufFaturado":"PB","descricaoDocImportador":"INEXISTENTE","descricaoPaisTransferencia":"INEXISTENTE",
+  "indicadorMultaRenainf":false,"indicadorComunicacaoVenda":true,"indicadorPendenciaEmissao":false,
+  "indicadorRestricaoRenajud":false,"indicadorRecall1":false,"indicadorRecall2":false,
+  "indicadorRecall3":false,"indicadorRecall4":false,"indicadorSiniav":false,
+  "indicadorLeilao":false,"indicadorRouboFurto":false,"indicadorAlarme":false,
+  "descricaoRestricaoRfb":"INEXISTENTE","dataEmissaoCRLV":"2024-09-23T17:06:04",
+  "anoExercicioCRLV":"2024","indicadorRestricaoRfb":"0","codigoOrigemPropriedade":"0"
+};
+const get = (o,...keys) => {
+  for (const k of keys) if (o[k] !== undefined && o[k] !== null && String(o[k]).trim() !== "") return o[k];
+  return null;
+};
+const val = (v, fallback="-") => v === null || v === undefined || String(v).trim()==="" ? fallback : String(v);
+const upper = v => val(v).toLocaleUpperCase("pt-BR");
+const yesNo = v => v === true || v === 1 || v === "1" || String(v).toLowerCase()==="true" ? "Sim" :
+  v === false || v === 0 || v === "0" || String(v).toLowerCase()==="false" ? "Não" : val(v);
+function formatDoc(v, type){
+  if(!v) return "-";
+  let d=String(v).replace(/\D/g,"");
+  if(type==="cpf" || (type==="auto" && d.length===11)) return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,"$1.$2.$3-$4");
+  if(type==="cnpj" || (type==="auto" && d.length===14)) return d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,"$1.$2.$3/$4-$5");
+  return String(v);
+}
+function personType(v){
+  const s=String(v||"").toUpperCase();
+  if(s.includes("JUR")) return "JURIDICA";
+  if(s.includes("FIS")) return "FISICA";
+  return val(v);
+}
+function vehicleType(o){
+  return upper(get(o,"descricaoTipoVeiculo","tipoVeiculo","descricaoEspecieVeiculo"));
+}
+function cityUF(o){
+  const city=get(o,"descricaoMunicipioEmplacamento","municipioEmplacamento","cidade");
+  const uf=get(o,"ufJurisdicao","uf","ufEmplacamento");
+  return [city,uf].filter(Boolean).join("/");
+}
+function indicator(o,key){ return yesNo(o[key]); }
+function build(o){
+  const placa=upper(get(o,"placa"));
+  const chassi=upper(get(o,"chassi"));
+  const renavam=val(get(o,"codigoRenavam","renavam"));
+  const marca=upper(get(o,"descricaoMarcaModelo","marcaModelo","modelo"));
+  const tipo=vehicleType(o);
+  const especie=upper(get(o,"descricaoEspecieVeiculo","especie"));
+  const tipoEspecie=[especie,tipo].filter(Boolean).join(" ");
+  const cor=upper(get(o,"descricaoCor","cor"));
+  const categoria=upper(get(o,"descricaoCategoria","categoria"));
+  const anoFab=val(get(o,"anoFabricacao"));
+  const anoMod=val(get(o,"anoModelo"));
+  const combustivel=upper(get(o,"descricaoCombustivel","combustivel"));
+  const potencia=val(get(o,"potencia"));
+  const cilindradas=val(get(o,"cilindradas"));
+  const motor=upper(get(o,"numeroMotor"));
+  const lotacao=val(get(o,"lotacao"));
+  const carroceria=upper(get(o,"descricaoTipoCarroceria","carroceria"));
+  const nome=upper(get(o,"nomeProprietario"));
+  const docProp=formatDoc(get(o,"numeroIdentificacaoProprietario","documentoProprietario"),"auto");
+  const local=cityUF(o)||"-";
+  const b1=[
+`⚙️ RENAVAM: ${renavam}`,
+`⚠️ PLACA: ${placa}`,
+`🏭 ANO FABRICAÇÃO: ${anoFab}`,
+`🏭 ANO MODELO: ${anoMod}`,
+`✅ MARCA MODELO: ${marca}`,
+`🚙 ESPÉCIE TIPO: ${tipoEspecie||"-"}`,
+`🔧 CHASSI: ${chassi}`,
+`🎨 COR: ${cor}`,
+`⛽ COMBUSTÍVEL: ${combustivel}`,
+`📂 CATEGORIA: ${categoria}`,
+`⚡ CILINDRADA: ${cilindradas}${cilindradas==="-"?"":" CC"}`,
+`💪 POTÊNCIA: ${potencia}${potencia==="-"?"":" CV"}`,
+`🔩 MOTOR: ${motor}`,
+`👥 LOTAÇÃO: ${lotacao}`,
+`🧳 CARROCERIA: ${carroceria}`,
+``,
+`👤 PROPRIETÁRIO ATUAL:`,
+`  • NOME: ${nome}`,
+`  • CPF/CNPJ: ${docProp}`,
+`  • CIDADE UF: ${local}`
+].join("\n");
+
+  const restricoes=[1,2,3,4].map(i=>`Restrição ${i}: ${upper(get(o,`descricaoRestricao${i}`,`restricao${i}`))}`).join("\n");
+  const faturadoTipo=personType(get(o,"tipoDocFaturado"));
+  const faturadoDoc=formatDoc(get(o,"numeroIdFaturamento"),faturadoTipo==="JURIDICA"?"cnpj":faturadoTipo==="FISICA"?"cpf":"auto");
+  const importador=upper(get(o,"descricaoDocImportador","importador"));
+  const pais=upper(get(o,"descricaoPaisTransferencia","paisTransferencia"));
+  const dataCRV=val(get(o,"dataEmissaoCrv","dataEmissaoCRV"));
+  const crlv=val(get(o,"numeroCrlv","numeroCRLV"));
+  const anoLic=val(get(o,"anoExercicioCRLV","anoLicenciamento"));
+  const b2=[
+`🚙 DADOS DO VEÍCULO 🚙`,
+`Placa: ${placa}`,
+`Chassi: ${chassi}`,
+`Renavam: ${renavam}`,
+`Situação: ${upper(get(o,"situacao"))}`,
+`Modelo: ${marca}`,
+`Tipo: ${tipo||"-"}`,
+`Cor: ${cor}`,
+`Categoria: ${categoria}`,
+`Ano Fab/Mod: ${anoFab} / ${anoMod}`,
+`Combustível: ${combustivel}`,
+`Potência: ${potencia}${potencia==="-"?"":" cv"}`,
+`Cilindradas: ${cilindradas}`,
+`Lotação: ${lotacao}`,
+`Número do Motor: ${motor}`,
+`Carroceria: ${carroceria}`,
+`Emplacamento: ${local}`,
+``,
+`🏢 FATURAMENTO 🏢`,
+`Tipo Doc: ${faturadoTipo==="JURIDICA"?"CNPJ":faturadoTipo==="FISICA"?"CPF":faturadoTipo}`,
+`Doc Faturado: ${faturadoDoc}`,
+`UF Faturado: ${upper(get(o,"ufFaturado"))}`,
+``,
+`👤 PROPRIETÁRIO 👤`,
+`Tipo Pessoa: ${personType(get(o,"descricaoTipoProprietario","codigoTipoProprietario"))}`,
+`Documento: ${docProp}`,
+`Nome: ${nome}`,
+`Endereço: ${local}`,
+``,
+`🚢 IMPORTAÇÃO 🚢`,
+`Procedência: ${upper(get(o,"procedencia"))}`,
+`Importador: ${importador}`,
+`Doc Importador: ${formatDoc(get(o,"numeroIdImportador"),"auto")}`,
+`País Transferência: ${pais}`,
+`Processo: ${val(get(o,"numeroProcessoImportacao"))}`,
+``,
+`⛔ RESTRIÇÕES & INDICADORES ⛔`,
+restricoes,
+`Multa Renainf: ${indicator(o,"indicadorMultaRenainf")}`,
+`Renajud: ${indicator(o,"indicadorRestricaoRenajud")}`,
+`Comunicação Venda: ${indicator(o,"indicadorComunicacaoVenda")}`,
+`Roubo/Furto: ${indicator(o,"indicadorRouboFurto")}`,
+`Leilão: ${indicator(o,"indicadorLeilao")}`,
+`Pendência Emissão: ${indicator(o,"indicadorPendenciaEmissao")}`,
+`Alarme: ${indicator(o,"indicadorAlarme")}`,
+`Siniav: ${indicator(o,"indicadorSiniav")}`,
+``,
+`📄 DOCUMENTOS 📄`,
+`Data Emissão CRV: ${dataCRV}`,
+`CRLV Nº: ${crlv}`,
+`Data Emissão CRLV: ${val(get(o,"dataEmissaoCRLV"))}`,
+`Ano Licenciamento: ${anoLic}`,
+``,
+`ℹ️ OUTROS ℹ️`,
+`Serviço Consultado: ${val(get(o,"servicoConsultado","servico"))}`,
+`Restrição RFB: ${upper(get(o,"descricaoRestricaoRfb"))}`,
+`Recall 1: ${indicator(o,"indicadorRecall1")}`,
+`Recall 2: ${indicator(o,"indicadorRecall2")}`,
+`Recall 3: ${indicator(o,"indicadorRecall3")}`,
+`Recall 4: ${indicator(o,"indicadorRecall4")}`
+].join("\n");
+  return [b1,b2];
+}
+$("generate").addEventListener("click",()=>{
+  $("error").textContent="";
+  try{
+    const raw=$("jsonInput").value.trim();
+    if(!raw) throw new Error("Cole o JSON da consulta antes de gerar.");
+    const data=JSON.parse(raw);
+    if(!data || typeof data!=="object" || Array.isArray(data)) throw new Error("O conteúdo precisa ser um objeto JSON.");
+    const [a,b]=build(data);
+    $("block1").textContent=a;$("block2").textContent=b;
+    // Salva a consulta original e os dois textos gerados no histórico local.
+    const history = readHistory();
+    const item = {
+      id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()),
+      savedAt: new Date().toISOString(),
+      placa: val(get(data,"placa"),"SEM PLACA"),
+      renavam: val(get(data,"codigoRenavam","renavam"),"SEM RENAVAM"),
+      nome: val(get(data,"nomeProprietario"),"Proprietário não informado"),
+      json: data,
+      block1: a,
+      block2: b
+    };
+    history.unshift(item);
+    writeHistory(history.slice(0,200));
+    renderHistory();
+    $("error").textContent="Consulta gerada e salva no histórico deste navegador.";
+  }catch(e){$("error").textContent="Não foi possível gerar: "+e.message;}
+});
+function renderHistory(){
+  const list=$("historyList");
+  const items=readHistory();
+  if(!items.length){list.innerHTML='<p class="hint">Nenhuma consulta salva ainda. Gere uma consulta para ela aparecer aqui.</p>';return;}
+  list.innerHTML="";
+  items.forEach(item=>{
+    const row=document.createElement("div");row.className="history-item";
+    const info=document.createElement("div");info.className="history-info";
+    const title=document.createElement("strong");title.textContent=item.placa+" — "+item.nome;
+    const meta=document.createElement("small");
+    const date=new Date(item.savedAt);
+    meta.textContent="RENAVAM: "+item.renavam+" • "+date.toLocaleString("pt-BR");
+    info.append(title,meta);
+    const actions=document.createElement("div");actions.className="history-actions";
+    const load=document.createElement("button");load.textContent="Abrir";load.addEventListener("click",()=>{
+      $("jsonInput").value=JSON.stringify(item.json,null,2);
+      $("block1").textContent=item.block1;$("block2").textContent=item.block2;
+      $("error").textContent="Consulta antiga carregada. Você pode copiar os blocos novamente.";
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    const del=document.createElement("button");del.className="secondary";del.textContent="Excluir";
+    del.addEventListener("click",()=>{
+      if(!confirm("Excluir a consulta "+item.placa+" do histórico?")) return;
+      writeHistory(readHistory().filter(x=>x.id!==item.id));renderHistory();
+    });
+    actions.append(load,del);row.append(info,actions);list.append(row);
+  });
+}
+$("refreshHistory").addEventListener("click",renderHistory);
+$("deleteAllHistory").addEventListener("click",()=>{
+  if(!confirm("Tem certeza que deseja apagar todas as consultas salvas neste navegador?")) return;
+  localStorage.removeItem(HISTORY_KEY);renderHistory();
+});
+$("loadExample").addEventListener("click",()=>{$("jsonInput").value=JSON.stringify(example,null,2);$("generate").click();});
+$("clear").addEventListener("click",()=>{$("jsonInput").value="";$("block1").textContent="O primeiro bloco aparecerá aqui.";$("block2").textContent="O segundo bloco aparecerá aqui.";$("error").textContent="";});
+renderHistory();
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
+  const target=$(btn.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(target);const old=btn.textContent;btn.textContent="Copiado!";setTimeout(()=>btn.textContent=old,1400);}
+  catch(e){const range=document.createRange();range.selectNodeContents($(btn.dataset.copy));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);$("error").textContent="Selecione o texto e copie manualmente (Ctrl+C).";}
+}));
+
+// Editor de marca-d'água: trabalha localmente e exporta uma cópia da imagem.
+(() => {
+  const el = id => document.getElementById(id);
+  const canvas = el("wmCanvas"), ctx = canvas.getContext("2d");
+  let baseImage = null, logoImage = null;
+  async function useImageFile(file) {
+    if (!file || !file.type || !file.type.startsWith("image/")) return;
+    try { baseImage = await loadImage(file); render(); }
+    catch (err) { alert(err.message); }
+  }
+  const loadImage = file => new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Não foi possível abrir esta imagem.")); };
+    img.src = url;
+  });
+  function render() {
+    if (!baseImage) return;
+    const maxSide = 2400, scale = Math.min(1, maxSide / Math.max(baseImage.naturalWidth, baseImage.naturalHeight));
+    canvas.width = Math.round(baseImage.naturalWidth * scale);
+    canvas.height = Math.round(baseImage.naturalHeight * scale);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(baseImage, 0, 0, canvas.width, canvas.height);
+    const text = el("wmText").value.trim();
+    const opacity = Number(el("wmOpacity").value) / 100;
+    const fontSize = Math.max(12, Math.min(canvas.width, canvas.height) * Number(el("wmSize").value) / 100);
+    if (text) {
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.fillStyle = el("wmColor").value;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `${el("wmBold").checked ? "bold " : ""}${fontSize}px Arial`;
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(Number(el("wmAngle").value) * Math.PI / 180);
+      const maxWidth = Math.hypot(canvas.width, canvas.height) * 0.9;
+      const words = text.split(/\s+/);
+      let lines = [], line = "";
+      for (const word of words) {
+        const test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      const lineHeight = fontSize * 1.25;
+      lines.forEach((item, i) => ctx.fillText(item, 0, (i - (lines.length - 1) / 2) * lineHeight, maxWidth));
+      ctx.restore();
+    }
+    if (logoImage) {
+      const maxW = canvas.width * 0.18, maxH = canvas.height * 0.18;
+      const ratio = Math.min(maxW / logoImage.width, maxH / logoImage.height);
+      const w = logoImage.width * ratio, h = logoImage.height * ratio;
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.drawImage(logoImage, canvas.width - w - 18, canvas.height - h - 18, w, h); ctx.restore();
+    }
+    canvas.style.display = "block";
+    el("wmEmpty").style.display = "none";
+  }
+  el("wmFile").addEventListener("change", e => useImageFile(e.target.files[0]));
+  // Permite colar capturas de tela diretamente do clipboard (Print Screen + Ctrl+V).
+  document.addEventListener("paste", e => {
+    const items = Array.from(e.clipboardData?.items || []);
+    const imageItem = items.find(item => item.type && item.type.startsWith("image/"));
+    if (imageItem) {
+      const file = imageItem.getAsFile();
+      if (file) { e.preventDefault(); useImageFile(file); }
+    }
+  });
+  // Também permite arrastar e soltar uma imagem na área de prévia.
+  const dropZone = el("wmDropZone");
+  ["dragenter", "dragover"].forEach(type => dropZone.addEventListener(type, e => {
+    e.preventDefault(); dropZone.style.borderColor = "#155eef"; dropZone.style.background = "#eef4ff";
+  }));
+  ["dragleave", "drop"].forEach(type => dropZone.addEventListener(type, e => {
+    e.preventDefault(); dropZone.style.borderColor = "#bdc7d6"; dropZone.style.background = "#f7f9fc";
+  }));
+  dropZone.addEventListener("drop", e => useImageFile(e.dataTransfer?.files?.[0]));
+  el("wmLogo").addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) { logoImage = null; render(); return; }
+    try { logoImage = await loadImage(file); render(); }
+    catch (err) { alert(err.message); }
+  });
+  ["wmText","wmColor","wmOpacity","wmSize","wmAngle","wmBold"].forEach(id => el(id).addEventListener("input", () => {
+    el("wmOpacityVal").textContent = el("wmOpacity").value + "%";
+    el("wmSizeVal").textContent = el("wmSize").value + "%";
+    el("wmAngleVal").textContent = el("wmAngle").value + "°";
+    render();
+  }));
+  el("wmDownload").addEventListener("click", () => {
+    if (!baseImage) { alert("Adicione uma imagem primeiro."); return; }
+    render();
+    const a = document.createElement("a");
+    a.download = "imagem-com-marca-dagua.png";
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  });
+  el("wmClear").addEventListener("click", () => {
+    baseImage = null; logoImage = null;
+    el("wmFile").value = ""; el("wmLogo").value = "";
+    canvas.width = 0; canvas.height = 0; canvas.style.display = "none";
+    el("wmEmpty").style.display = "block";
+  });
+})();
+
+</script>
+</body>
+</html>
